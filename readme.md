@@ -1,102 +1,123 @@
-# DevConnect 🚀
+# BaatCheet
 
-DevConnect is a full-stack developer networking platform where developers can connect, chat in real-time, and upgrade to premium memberships. The platform also integrates an AI assistant powered by Gemini API to enhance user interaction.
+**A Full-Stack Social Networking Platform**
 
-This project is fully deployed on AWS EC2 with production-grade configuration including Nginx reverse proxy, PM2 process management, WebSocket support, Stripe payments with webhook, and SSL via Let's Encrypt.
+BaatCheet is a full-stack social networking application that enables users to discover people, build connections, and communicate through real-time messaging. The platform includes profile management, connection requests, AI-powered assistance, and premium membership functionality.
 
----
+The application is deployed on AWS EC2 with a production-oriented infrastructure setup using Nginx, PM2, HTTPS, and WebSocket proxying.
 
-## 🌐 Live Demo
-
-https://baatcheet.duckdns.org/
+**Live Application:** https://baatcheet.duckdns.org/
 
 ---
 
-## 🧠 Core Features
+## Features
 
-- 🔐 JWT Authentication (HTTP-only cookies)
-- 👤 Profile Management
-- 🔍 Developer Feed & Smart Matching
-- 🤝 Send & Accept Connection Requests
-- 💬 Real-time Chat using Socket.io
-- 🤖 AI Assistant (Gemini API Integration)
-- 💳 Premium Membership (Stripe Integration)
-- 🔔 Stripe Webhook Handling
-- 🔒 Secure Backend Routing
-- 🌍 Fully Deployed on AWS EC2
+- **Authentication and Authorization:** Secure JWT-based authentication using HTTP-only cookies.
+- **Profile Management:** Create and manage user profiles.
+- **User Discovery:** Browse profiles and discover potential connections.
+- **Smart Matching:** Find relevant users through the platform's matching functionality.
+- **Connection Management:** Send, receive, accept, and manage connection requests.
+- **Real-Time Messaging:** Instant communication using Socket.IO.
+- **AI Assistant:** Gemini API integration for AI-powered assistance.
+- **Premium Memberships:** Silver and Gold membership plans.
+- **Payment Integration:** Stripe integration with webhook handling and payment status management.
 
----
-
-## 🛠 Tech Stack
+## Technology Stack
 
 ### Frontend
-- React (Vite)
+- React.js
+- Vite
 - Redux Toolkit
-- Tailwind CSS / DaisyUI
+- Tailwind CSS
+- DaisyUI
 - Axios
-- Socket.io-client
+- Socket.IO Client
 
 ### Backend
 - Node.js
 - Express.js
 - MongoDB Atlas
-- Socket.io
-- JWT Authentication
-- Stripe Payment Gateway
-- Gemini API Integration
+- Socket.IO
+- JSON Web Tokens (JWT)
+- Stripe API
+- Google Gemini API
 
-### Deployment & Infrastructure
+### Infrastructure and Deployment
 - AWS EC2 (Ubuntu)
-- Nginx (Reverse Proxy)
-- PM2 (Process Manager)
-- Let's Encrypt SSL
-- WebSocket Support via Nginx Upgrade Headers
+- Nginx
+- PM2
+- Let's Encrypt (Certbot)
+- HTTPS
+- WebSocket reverse proxy configuration
 
----
+## System Architecture
 
-## 🏗 Architecture Overview
+The application follows a client-server architecture with Nginx acting as the reverse proxy between the client and the Node.js backend.
 
-User (Browser)  
-⬇  
-HTTPS (SSL)  
-⬇  
-Nginx (Reverse Proxy)  
-⬇  
-Backend (Node.js running on port 7777 via PM2)  
-⬇  
-MongoDB Atlas  
+```text
+                 User / Browser
+                       |
+                       | HTTPS
+                       |
+                 Nginx Reverse Proxy
+                       |
+              +--------+--------+
+              |                 |
+          Frontend           Backend
+       Static Build        Node.js / Express
+       /var/www/html        Port 7777
+                                |
+                    +-----------+-----------+
+                    |           |           |
+                 MongoDB     Socket.IO    External APIs
+                  Atlas      WebSocket    Stripe / Gemini
+                                |
+                         PM2 Process Manager
+```
 
-WebSocket connections are proxied via Nginx to backend server.
+### Request Handling
 
----
+- Nginx serves the production frontend build.
+- API requests under `/api` are forwarded to the Node.js backend on port `7777`.
+- Socket.IO connections are proxied through Nginx with WebSocket upgrade headers.
+- PM2 manages the backend process and supports automatic restarts.
+- MongoDB Atlas provides persistent data storage.
+- HTTPS is configured using Let's Encrypt SSL certificates.
 
-## 💳 Payment System
+## Payment Architecture
 
-- Stripe integration
-- Secure webhook handling
-- Premium membership plans (Silver / Gold)
-- Payment success & failure handling
+The platform uses Stripe to handle premium membership payments.
 
----
+- Silver and Gold membership plans.
+- Stripe Checkout integration.
+- Webhook endpoint for handling payment events.
+- Backend-side payment event processing.
+- Membership status updates based on payment outcomes.
 
-## 🤖 AI Integration
+## AI Integration
 
-Gemini API is integrated to provide an AI assistant inside the platform for enhanced user interaction.
+Google Gemini API is integrated into the backend to provide AI-assisted interactions within the application.
 
----
+## Deployment
 
-## 🚀 Deployment Summary
+BaatCheet is deployed on an AWS EC2 Ubuntu instance.
 
-- Backend runs on port 7777
-- Nginx serves frontend static files from `/var/www/html`
-- `/api` routes proxied to backend
-- WebSocket upgrade headers configured
-- SSL configured via Certbot (Let’s Encrypt)
+| Component | Configuration |
+|---|---|
+| Cloud hosting | AWS EC2 |
+| Operating system | Ubuntu |
+| Web server | Nginx |
+| Frontend hosting | Static production build |
+| Backend runtime | Node.js |
+| Backend process management | PM2 |
+| Backend port | 7777 |
+| Database | MongoDB Atlas |
+| SSL | Let's Encrypt |
+| Real-time communication | Socket.IO over WebSocket |
 
----
+## Author
 
-## 👨‍💻 Author
+**Mahesh Gite**
 
-Mahesh Ramdas Gite  
-B.E Computer Science Engineering  
-Full-Stack Developer 
+B.E. Computer Engineering
+
