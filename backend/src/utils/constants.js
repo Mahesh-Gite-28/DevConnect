@@ -12,6 +12,21 @@ const GROUP_LIMITS = {
     MESSAGE_MAX_LENGTH: 2000,
 };
 
+const POST_TYPES = ["team", "study", "interview-prep", "mentor", "open-source"];
+const POST_LIMITS = {
+    TITLE_MAX: 80,
+    DESCRIPTION_MAX: 1000,
+    MAX_SKILLS: 10,
+    SKILL_MAX_LENGTH: 30,
+    MAX_SPOTS: 19,
+    APPLY_MESSAGE_MAX: 300,
+    DEFAULT_EXPIRY_DAYS: 14,
+    MAX_EXPIRY_DAYS: 30,
+    MAX_PENDING_APPLICATIONS: 20,
+    MAX_ACTIVE_POSTS: { free: 3, Silver: 10, Gold: Infinity },
+    LIST_PAGE_SIZE_MAX: 20,
+};
+
 const MEMBERSHIP_PLANS = {
     Silver: {
         name: "Silver Membership",
@@ -82,6 +97,7 @@ Never break character.
 
 
 module.exports = {
+    POST_LIMITS, POST_TYPES,
     DEFAULT_PROFILE_PHOTO, JWT_TOKEN_EXPIRESIN, BCRYPT_SALT_ROUNDS,MEMBERSHIP_PLANS,GEMINI_PROMPT, GROUP_LIMITS
 }
 

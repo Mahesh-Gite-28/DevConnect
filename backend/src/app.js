@@ -40,6 +40,7 @@ const userRouter = require("./routes/user");
 const paymentRouter = require("./routes/payment");
 const chatRouter=require("./routes/chat");
 const groupRouter = require("./routes/group");
+const postRouter = require("./routes/post");
 const aiRouter = require("./routes/ai");
 
 
@@ -51,6 +52,7 @@ app.use("/", paymentRouter);
 app.use("/",chatRouter);
 app.use("/", aiRouter);
 app.use("/", groupRouter);
+app.use("/", postRouter);
 
 const server = http.createServer(app);
 

@@ -8,6 +8,7 @@ const memberSchema = new mongoose.Schema({
 }, { _id: false });
 
 const groupSchema = new mongoose.Schema({
+  postId: { type: mongoose.Schema.Types.ObjectId, ref: "Post" },
   name: { type: String, required: true, trim: true, minlength: 1, maxlength: GROUP_LIMITS.NAME_MAX_LENGTH },
   createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
   members: {
