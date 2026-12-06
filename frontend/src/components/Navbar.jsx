@@ -13,6 +13,7 @@ import {
   Home,
   User,
   Users,
+  MessagesSquare,
   Inbox,
   LogOut,
   Crown,
@@ -158,6 +159,16 @@ const Navbar = () => {
                 >
                   <Users size={16} className="mr-2" />
                   Connections
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  to="/groups"
+                  className="hover:bg-emerald-500 hover:text-black"
+                >
+                  <MessagesSquare size={16} className="mr-2" />
+                  Groups
                 </Link>
               </li>
 

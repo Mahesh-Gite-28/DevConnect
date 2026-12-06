@@ -1,0 +1,84 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
+import toast from "react-hot-toast";
+import { BASE_URL } from "../utils/constants";
+
+const MAX_SELECTED = 19;
+
+export default function CreateGroup() {
+  const navigate = useNavigate();
+  const [connections, setConnections] = useState(null);
+  const [loadError, setLoadError] = useState("");
+  const [name, setName] = useState("");
+  const [memberIds, setMemberIds] = useState([]);
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    axios.get(`${BASE_URL}/user/connections`, { withCredentials: true, signal: controller.signal })
+      .then(({ data }) => setConnections(data.data))
+      .catch(err => {
+        if (!controller.signal.aborted) setLoadError(err.response?.data?.message || "Could not load connections");
+      });
+    return () => controller.abort();
+  }, []);
+
+  function toggle(id) {
+    setMemberIds(ids => {
+      if (ids.includes(id)) return ids.filter(memberId => memberId !== id);
+      if (ids.length >= MAX_SELECTED) return ids;
+      return [...ids, id];
+    });
+  }
+
+  const canCreate = name.trim().length > 0 && memberIds.length > 0 && memberIds.length <= MAX_SELECTED && !submitting;
+
+  async function submit(event) {
+    event.preventDefault();
+    if (!canCreate) return;
+    setSubmitting(true);
+    try {
+      const { data } = await axios.post(`${BASE_URL}/group/create`, { name: name.trim(), memberIds }, { withCredentials: true });
+      toast.success("Group created");
+      navigate(`/groups/${data._id}`);
+    } catch (err) {
+      const response = err.response?.data;
+      toast.error((typeof response === "string" ? response : response?.message) || "Could not create group");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <main className="min-h-screen bg-base-200 px-4 pb-8 pt-24">
+      <form onSubmit={submit} className="card mx-auto max-w-3xl gap-5 bg-base-100 p-6 shadow-md">
+        <h1 className="text-2xl font-bold">Create group</h1>
+        <label className="flex flex-col gap-2">
+          Group name
+          <input className="input w-full" value={name} onChange={e => setName(e.target.value)}
+            maxLength={50} required disabled={submitting} />
+        </label>
+        <fieldset disabled={submitting}>
+          <legend className="font-semibold">Connections</legend>
+          <p aria-live="polite" className="mb-2 text-sm text-base-content/70">{memberIds.length} selected (max {MAX_SELECTED})</p>
+          {loadError ? <p role="alert" className="text-error">{loadError}</p> : connections === null ? (
+            <div role="status" aria-label="Loading connections"><span className="loading loading-spinner" /></div>
+          ) : connections.length === 0 ? <p>No connections yet</p> : (
+            connections.map(user => (
+              <label key={user._id} className="flex cursor-pointer items-center gap-3 border-b border-base-300 py-3">
+                <input type="checkbox" className="checkbox checkbox-primary" checked={memberIds.includes(user._id)}
+                  disabled={memberIds.length >= MAX_SELECTED && !memberIds.includes(user._id)} onChange={() => toggle(user._id)} />
+                <img src={user.photoUrl} alt="" className="h-10 w-10 rounded-full object-cover" />
+                <span>{user.firstName} {user.lastName}</span>
+              </label>
+            ))
+          )}
+        </fieldset>
+        <button type="submit" className="btn btn-primary self-end" disabled={!canCreate}>
+          {submitting ? "Creating…" : "Create"}
+        </button>
+      </form>
+    </main>
+  );
+}

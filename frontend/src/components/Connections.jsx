@@ -42,6 +42,7 @@ const Connections = () => {
       <h2 className="text-2xl font-bold mb-6 text-center">Connections</h2>
 
       <div className="max-w-3xl mx-auto flex flex-col gap-4">
+        <Link to="/groups/new" className="btn btn-sm btn-primary self-end">Create group</Link>
         {userconnection.length === 0 && (
           <p className="text-center text-gray-500">No connections yet</p>
         )}

@@ -4,6 +4,9 @@ import Login from "./components/Login";
 import Feed from "./components/Feed";
 import Profile from "./components/Profile";
 import Connections from "./components/Connections";
+import Groups from "./components/Groups";
+import CreateGroup from "./components/CreateGroup";
+import GroupChat from "./components/GroupChat";
 import Request from "./components/Request";
 import { Toaster } from "react-hot-toast";
 import Error from "./components/Error";
@@ -30,6 +33,9 @@ function App() {
           <Route path="feed" element={<Feed />} />
           <Route path="profile" element={<Profile />} />
           <Route path="connections" element={<Connections />} />
+          <Route path="groups" element={<Groups />} />
+          <Route path="groups/new" element={<CreateGroup />} />
+          <Route path="groups/:groupId" element={<GroupChat />} />
           <Route path="requests" element={<Request />} />
           <Route path="memberships" element={<Memberships />} />
           <Route path="payment-success" element={<PaymentSuccess />} />
