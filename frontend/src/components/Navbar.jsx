@@ -19,6 +19,7 @@ import {
   Crown,
   Search,
   Sparkles,
+  ClipboardList,
 } from "lucide-react";
 
 const Navbar = () => {
@@ -169,6 +170,16 @@ const Navbar = () => {
                 >
                   <MessagesSquare size={16} className="mr-2" />
                   Groups
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  to="/board"
+                  className="hover:bg-emerald-500 hover:text-black"
+                >
+                  <ClipboardList size={16} className="mr-2" />
+                  Board
                 </Link>
               </li>
 

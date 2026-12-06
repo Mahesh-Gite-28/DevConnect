@@ -17,6 +17,10 @@ import PaymentFailed from "./components/PaymentFailed";
 import Chat from "./components/Chat";
 import Search from "./components/Search";
 import SmartMatches from "./components/SmartMatches";
+import Board from "./components/Board";
+import CreatePost from "./components/CreatePost";
+import PostDetail from "./components/PostDetail";
+import MyBoard from "./components/MyBoard";
 
 
 
@@ -43,6 +47,10 @@ function App() {
           <Route path="chat/:targetUserid" element={<Chat />} />
           <Route path="search" element={<Search />} />
           <Route path="smart-matches" element={<SmartMatches />} />
+          <Route path="board" element={<Board />} />
+          <Route path="board/new" element={<CreatePost />} />
+          <Route path="board/my" element={<MyBoard />} />
+          <Route path="board/:postId" element={<PostDetail />} />
           <Route path="error" element={<Error />} />
 
           <Route path="*" element={<Error />} />
