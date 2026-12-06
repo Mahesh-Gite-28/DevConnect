@@ -4,7 +4,7 @@
 - [x] P2 Navigation and shell
 - [x] P3 Auth and static pages
 - [x] P4 Discovery card and feed
-- [ ] P5 Lists and profile
+- [x] P5 Lists and profile
 - [ ] P6 Project board
 - [ ] P7 Chat surfaces
 - [ ] P8 Polish and verification

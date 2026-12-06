@@ -95,21 +95,21 @@ const EditProfile = ({ user }) => {
     : user?.photoUrl;
 
   return (
-    <div className="min-h-[calc(100vh-80px)] px-10 pt-18">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-10">
+    <div className="px-4 py-6 md:px-6 md:py-8">
+      <div className="max-w-6xl mx-auto grid items-start gap-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
 
         {/* LEFT FORM */}
         <form
           onSubmit={handleProfileSave}
-          className="card bg-base-200 shadow-lg p-6 w-full md:w-1/2 space-y-5"
+          className="card panel min-w-0 p-5 md:p-6 space-y-5"
         >
-          <h2 className="text-2xl font-semibold text-success">
+          <h2 className="text-2xl font-semibold text-base-content">
             Edit Profile
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="label text-sm text-gray-400">
+              <label className="label text-sm text-muted">
                 First Name
               </label>
               <input
@@ -121,7 +121,7 @@ const EditProfile = ({ user }) => {
             </div>
 
             <div>
-              <label className="label text-sm text-gray-400">
+              <label className="label text-sm text-muted">
                 Last Name
               </label>
               <input
@@ -135,7 +135,7 @@ const EditProfile = ({ user }) => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="label text-sm text-gray-400">
+              <label className="label text-sm text-muted">
                 Age
               </label>
               <input
@@ -148,7 +148,7 @@ const EditProfile = ({ user }) => {
             </div>
 
             <div>
-              <label className="label text-sm text-gray-400">
+              <label className="label text-sm text-muted">
                 Gender
               </label>
               <select
@@ -165,7 +165,7 @@ const EditProfile = ({ user }) => {
           </div>
 
           <div>
-            <label className="label text-sm text-gray-400">
+            <label className="label text-sm text-muted">
               Profile Photo
             </label>
             <input
@@ -179,7 +179,7 @@ const EditProfile = ({ user }) => {
           </div>
 
           <div>
-            <label className="label text-sm text-gray-400">
+            <label className="label text-sm text-muted">
               About
             </label>
             <textarea
@@ -191,7 +191,7 @@ const EditProfile = ({ user }) => {
           </div>
 
           <div>
-            <label className="label text-sm text-gray-400">
+            <label className="label text-sm text-muted">
               Skills
             </label>
 
@@ -206,7 +206,7 @@ const EditProfile = ({ user }) => {
               <button
                 type="button"
                 onClick={addSkill}
-                className="btn btn-success"
+                className="btn btn-primary"
               >
                 Add
               </button>
@@ -216,11 +216,12 @@ const EditProfile = ({ user }) => {
               {skills.map((skill, index) => (
                 <span
                   key={index}
-                  className="badge badge-outline flex items-center gap-2"
+                  className="skill-chip flex items-center gap-2"
                 >
                   {skill}
                   <button
                     type="button"
+                    aria-label={`Remove ${skill}`}
                     onClick={() => removeSkill(index)}
                     className="text-error font-bold"
                   >
@@ -232,14 +233,14 @@ const EditProfile = ({ user }) => {
           </div>
 
           <div className="flex justify-end pt-4">
-            <button type="submit" className="btn btn-success">
+            <button type="submit" className="btn btn-primary">
               Save Profile
             </button>
           </div>
         </form>
 
         {/* RIGHT SIDE PREVIEW */}
-        <div className="ml-35">
+        <div className="min-w-0 md:sticky md:top-20">
           <UserCard
             data={{
               firstName,

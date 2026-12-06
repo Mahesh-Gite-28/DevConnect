@@ -1,3 +1,4 @@
+import { UserSearch } from "lucide-react";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { BASE_URL } from "../utils/constants";
@@ -40,39 +41,38 @@ const SmartMatches = () => {
   };
 
   return (
-    <div className="pt-24 px-6 min-h-screen bg-black text-white">
+    <div className="page-enter mx-auto max-w-6xl px-4 py-6 md:px-6 md:py-8">
 
       {/* 🔥 Enhanced Heading */}
-      <div className="text-center mb-10">
-        <h1 className="text-4xl font-extrabold tracking-tight">
-          🔥 Smart <span className="text-emerald-400">Matches</span>
+      <div className="mb-6">
+        <h1 className="tracking-tight">
+          Smart <span className="text-accent">Matches</span>
         </h1>
-        <p className="text-gray-400 mt-3 text-lg">
+        <p className="text-muted mt-3 text-lg">
           Discover developers who share similar skills with you.
         </p>
       </div>
 
       {/* 🔄 Loading First Page */}
       {loading && page === 1 && (
-        <div className="flex justify-center items-center mt-20">
-          <span className="loading loading-spinner loading-lg text-emerald-400"></span>
-        </div>
+        <div role="status" aria-label="Loading profiles" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">{[0, 1, 2].map(i => <div key={i} className="skeleton h-[480px] rounded-[14px]" />)}</div>
       )}
 
       {/* ❌ No Matches State */}
       {!loading && matches.length === 0 && (
-        <div className="flex flex-col items-center justify-center mt-24 text-center">
-          <h2 className="text-2xl font-semibold text-gray-300">
+        <div className="empty-state dot-grid">
+          <UserSearch />
+          <h2 className="text-2xl font-semibold text-muted">
             No Smart Matches Found
           </h2>
-          <p className="text-gray-500 mt-3 max-w-md">
+          <p className="text-muted mt-3 max-w-md">
             Try adding more skills to your profile to improve your matching results.
           </p>
         </div>
       )}
 
       {/* ✅ Matches Grid */}
-      <div className="flex flex-wrap gap-6 justify-center">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {matches.map((user) => (
           <UserCard
             key={user._id}
@@ -91,7 +91,7 @@ const SmartMatches = () => {
         <div className="flex justify-center mt-12">
           <button
             onClick={() => setPage((prev) => prev + 1)}
-            className="btn btn-outline btn-success"
+            className="btn bg-base-300 border-line"
             disabled={loading}
           >
             {loading ? "Loading..." : "Load More"}

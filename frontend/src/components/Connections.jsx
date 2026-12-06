@@ -1,3 +1,4 @@
+import { Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { BASE_URL } from "../utils/constants";
 import axios from "axios";
@@ -31,45 +32,43 @@ const Connections = () => {
 
   if (loading) {
     return (
-      <div className="min-h-[calc(100vh-80px)] flex justify-center items-center">
-        <span className="loading loading-spinner loading-lg"></span>
-      </div>
+      <div role="status" aria-label="Loading list" className="mx-auto grid w-full max-w-6xl gap-4 px-4 py-6">{[0, 1, 2].map(i => <div key={i} className="skeleton h-24 rounded-[14px]" />)}</div>
     );
   }
 
   return (
-    <div className="min-h-[calc(100vh-80px)] bg-base-200 p-6">
-      <h2 className="text-2xl font-bold mb-6 text-center">Connections</h2>
+    <div className="mx-auto max-w-6xl px-4 py-6 md:px-6 md:py-8">
+      <h2 className="text-2xl font-bold mb-4">Connections</h2>
 
-      <div className="max-w-3xl mx-auto flex flex-col gap-4">
+      <div className=" flex flex-col gap-4">
         <Link to="/groups/new" className="btn btn-sm btn-primary self-end">Create group</Link>
         {userconnection.length === 0 && (
-          <p className="text-center text-gray-500">No connections yet</p>
+          <div className="empty-state dot-grid"><Users /><h2>No connections yet</h2><p className="text-muted">New connections start in your feed.</p></div>
         )}
 
         {userconnection.map((connection) => (
           <div
             key={connection._id}
-            className="card bg-base-100 shadow-md p-4 flex flex-row items-center gap-4"
+            className="panel grid grid-cols-[48px_minmax(0,1fr)] items-start gap-4 p-4 sm:grid-cols-[48px_minmax(0,1fr)_auto]"
           >
             <img
               src={connection.photoUrl}
               alt="profile"
-              className="w-16 h-16 rounded-full object-cover border"
+              className={`size-12 rounded-full border object-cover ${connection.membershipType === "Gold" ? "border-[#D4AF37]" : connection.membershipType === "Silver" ? "border-[#9CA3AF]" : "border-line"}`}
             />
             <div className="flex-1">
               <h3 className="text-lg font-semibold">
                 {connection.firstName} {connection.lastName}
               </h3>
 
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-muted">
                 {connection.age} yrs • {connection.gender}
               </p>
 
               {connection.skills?.length > 0 && (
                 <div className="flex flex-wrap gap-2 mt-2">
                   {connection.skills.map((skill, idx) => (
-                    <span key={idx} className="badge badge-outline badge-sm">
+                    <span key={idx} className="skill-chip">
                       {skill}
                     </span>
                   ))}
@@ -77,14 +76,14 @@ const Connections = () => {
               )}
 
               {connection.about && (
-                <p className="text-sm mt-2 text-gray-600 line-clamp-2">
+                <p className="text-sm mt-2 text-muted line-clamp-1">
                   {connection.about}
                 </p>
               )}
             </div>
 
-            <Link to={`/chat/${connection._id}`}>
-              <button className="btn btn-sm btn-secondary">Chat</button>
+            <Link className="col-start-2 sm:col-start-auto" to={`/chat/${connection._id}`}>
+              <button className="btn btn-sm">Message</button>
             </Link>
           </div>
         ))}

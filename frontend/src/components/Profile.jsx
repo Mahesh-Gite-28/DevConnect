@@ -6,7 +6,7 @@ const Profile = () => {
   const user=useSelector((store)=>store.user);
   return (
     <>
-    <div className="flex justify-around pt-5 pb-52">
+    <div className="w-full">
       <Editprofile user={user}/>
     </div>
      <AIChatbot />

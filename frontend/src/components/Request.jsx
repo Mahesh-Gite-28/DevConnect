@@ -1,3 +1,4 @@
+import { Users } from "lucide-react";
 import axios from "axios";
 import { BASE_URL } from "../utils/constants";
 import { useDispatch, useSelector } from "react-redux";
@@ -47,35 +48,31 @@ const Request = () => {
 
   if (loading) {
     return (
-      <div className="min-h-[calc(100vh-80px)] flex justify-center items-center">
-        <span className="loading loading-spinner loading-lg"></span>
-      </div>
+      <div role="status" aria-label="Loading list" className="mx-auto grid w-full max-w-6xl gap-4 px-4 py-6">{[0, 1, 2].map(i => <div key={i} className="skeleton h-24 rounded-[14px]" />)}</div>
     );
   }
 
   return (
-    <div className="min-h-[calc(100vh-80px)] bg-base-200 p-6">
-      <h1 className="text-2xl font-bold mb-6 text-center">
+    <div className="mx-auto max-w-6xl px-4 py-6 md:px-6 md:py-8">
+      <h1 className="text-2xl font-bold mb-4">
         Connection Requests
       </h1>
 
-      <div className="flex flex-col gap-4 max-w-3xl mx-auto">
+      <div className="flex flex-col gap-4 ">
 
         {requests.length === 0 && (
-          <p className="text-center text-gray-500">
-            No pending requests
-          </p>
+          <div className="empty-state dot-grid"><Users /><h2>No pending requests</h2><p className="text-muted">New connections start in your feed.</p></div>
         )}
 
         {requests.map((user) => (
           <div
             key={user._id}
-            className="card bg-base-100 shadow-md p-4 flex flex-row items-center gap-4"
+            className="panel grid grid-cols-[48px_minmax(0,1fr)] items-start gap-4 p-4 sm:grid-cols-[48px_minmax(0,1fr)_auto]"
           >
             <img
               src={user.photoUrl}
               alt="profile"
-              className="w-20 h-20 rounded-full object-cover border"
+              className={`size-12 rounded-full border object-cover ${user.membershipType === "Gold" ? "border-[#D4AF37]" : user.membershipType === "Silver" ? "border-[#9CA3AF]" : "border-line"}`}
             />
 
             <div className="flex-1">
@@ -83,7 +80,7 @@ const Request = () => {
                 {user.firstName} {user.lastName}
               </h2>
 
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-muted">
                 {user.age} yrs • {user.gender}
               </p>
 
@@ -92,7 +89,7 @@ const Request = () => {
                   {user.skills.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="badge badge-outline badge-sm"
+                      className="skill-chip"
                     >
                       {skill}
                     </span>
@@ -101,15 +98,15 @@ const Request = () => {
               )}
 
               {user.about && (
-                <p className="text-sm mt-2 text-gray-600">
+                <p className="text-sm mt-2 text-muted">
                   {user.about}
                 </p>
               )}
             </div>
 
-            <div className="flex flex-col gap-2">
+            <div className="col-start-2 flex gap-2 sm:col-start-auto">
               <button
-                className="btn btn-success btn-sm"
+                className="btn btn-primary btn-sm"
                 onClick={() =>
                   reviewRequest("accept", user._id)
                 }
@@ -117,7 +114,7 @@ const Request = () => {
                 Accept
               </button>
               <button
-                className="btn btn-error btn-sm"
+                className="btn btn-outline btn-error btn-sm"
                 onClick={() =>
                   reviewRequest("reject", user._id)
                 }

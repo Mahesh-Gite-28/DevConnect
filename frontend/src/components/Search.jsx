@@ -1,3 +1,4 @@
+import { UserSearch } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import axios from "axios";
@@ -60,20 +61,20 @@ const SearchResults = ({ query }) => {
   }, [query, page]);
 
   return (
-    <div className="pt-24 px-6 min-h-screen bg-black text-white">
+    <div className="page-enter mx-auto max-w-6xl px-4 py-6 md:px-6 md:py-8">
       <h2 className="text-2xl font-bold mb-6">
         Search Results for "{query}"
       </h2>
 
-      {loading && page === 1 && <p>Loading...</p>}
+      {loading && page === 1 && <div role="status" aria-label="Loading profiles" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">{[0, 1, 2].map(i => <div key={i} className="skeleton h-[480px] rounded-[14px]" />)}</div>}
 
-      {error && <p className="text-red-500">{error}</p>}
+      {error && <p className="text-error">{error}</p>}
 
       {!loading && !error && results.length === 0 && (
-        <p className="text-gray-400">No users found.</p>
+        <div className="empty-state dot-grid"><UserSearch /><h2>No users found</h2><p className="text-muted">Try another name.</p></div>
       )}
 
-      <div className="flex flex-wrap gap-6 justify-center">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {results.map((user) => (
           <UserCard
             key={user._id}
@@ -92,7 +93,7 @@ const SearchResults = ({ query }) => {
         <div className="flex justify-center mt-8">
           <button
             onClick={() => setPage((prev) => prev + 1)}
-            className="btn btn-outline btn-success"
+            className="btn bg-base-300 border-line"
             disabled={loading}
           >
             {loading ? "Loading..." : "Load More"}
