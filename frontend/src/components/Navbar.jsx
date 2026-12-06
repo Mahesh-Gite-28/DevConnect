@@ -7,7 +7,7 @@ import { removefeed } from "../utils/feedSlice";
 import { removeconnections } from "../utils/connectionSlice";
 import { removeRequests } from "../utils/requestSlice";
 import toast from "react-hot-toast";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import {
   Home,
@@ -27,6 +27,14 @@ const Navbar = () => {
   const user = useSelector((store) => store.user);
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
+  const [mobileSearch, setMobileSearch] = useState(false);
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 8);
+  useEffect(() => {
+    const updateBorder = () => setScrolled(window.scrollY > 8);
+    window.addEventListener("scroll", updateBorder, { passive: true });
+    return () => window.removeEventListener("scroll", updateBorder);
+  }, []);
 
   const handleLogout = async () => {
     try {
@@ -51,7 +59,7 @@ const Navbar = () => {
   };
 
   return (
-    <div className="navbar bg-black border-b border-slate-800 px-6 fixed top-0 z-[1000]">
+    <div className={`navbar fixed inset-x-0 top-0 z-[1000] h-14 min-h-0 border-b bg-[#0A0A0B]/70 px-4 backdrop-blur-xl md:px-6 ${scrolled ? "border-line" : "border-transparent"}`}>
       {/* Left Logo */}
       <div className="flex-1">
         <Link
@@ -59,71 +67,70 @@ const Navbar = () => {
           to={user ? "/feed" : "/login"}
         >
           <div className="avatar">
-            <div className="ring-emerald-400 ring-offset-black w-8 rounded-full ring-2 ring-offset-2">
-              <img src="/DevLogo.png" alt="DevConnet" />
+            <div className="w-7 rounded-full">
+              <img src="/DevLogo.png" alt="DevConnect" />
             </div>
           </div>
 
-          <h2 className="text-2xl font-bold tracking-tight text-white">
-            Dev<span className="text-emerald-400">Connect</span>
+          <h2 className="text-xl font-semibold tracking-tight">
+            Dev<span className="text-accent">Connect</span>
           </h2>
         </Link>
       </div>
 
       {/* Right Side */}
-      {user && (
+      {user ? (
         <div className="flex items-center gap-4">
+          <button aria-label="Toggle user search" aria-expanded={mobileSearch} onClick={() => setMobileSearch(!mobileSearch)} className="btn btn-circle btn-ghost md:hidden"><Search size={19} /></button>
+          <Link to="/requests" aria-label="Requests" className="btn btn-circle btn-ghost hidden md:flex"><Inbox size={18} /></Link>
+          <Link to="/smart-matches" aria-label="Smart matches" className="btn btn-circle btn-ghost hidden md:flex"><Sparkles size={18} /></Link>
           <form
             onSubmit={handleSearch}
-            className="hidden md:flex items-center bg-slate-900 border border-slate-700 rounded-lg px-3 py-1"
+            className={`absolute inset-x-4 top-14 items-center rounded-lg border border-line bg-base-100 px-3 md:inset-x-auto md:left-1/2 md:top-2 md:flex md:w-80 md:-translate-x-1/2 ${mobileSearch ? "flex" : "hidden"}`}
           >
-            <Search size={16} className="text-gray-400 mr-2" />
+            <Search size={16} className="text-muted mr-2" />
             <input
+              aria-label="Search users by name"
               type="text"
               placeholder="Search users by name"
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
-              className="bg-transparent outline-none text-sm text-white placeholder-gray-500 w-40"
+              className="h-10 min-w-0 flex-1 bg-transparent text-sm placeholder:text-muted"
             />
           </form>
 
           <div className="dropdown dropdown-end">
             <div className="flex items-center gap-3">
               {/* Welcome Text + Badge */}
-              <p className="text-sm font-medium whitespace-nowrap text-slate-400 hidden sm:flex items-center gap-2">
-                Welcome,
-                <span className="text-white font-semibold flex items-center gap-2">
-                  {user.firstName}
-
                   {user.membershipType === "Gold" && (
                     <Crown
                       size={16}
-                      className="text-yellow-400 fill-yellow-400 drop-shadow-[0_0_6px_gold]"
+                      className="text-[#D4AF37]"
                     />
                   )}
 
                   {user.membershipType === "Silver" && (
                     <Crown
                       size={16}
-                      className="text-gray-300 fill-gray-300 drop-shadow-[0_0_6px_silver]"
+                      className="text-[#E5E7EB]"
                     />
                   )}
-                </span>
-              </p>
+
 
               {/* Avatar */}
               <div
                 tabIndex={0}
                 role="button"
+                aria-label="Open account menu"
                 className="btn btn-ghost btn-circle avatar hover:scale-105 transition-transform"
               >
                 <div
-                  className={`w-10 rounded-full ring ring-offset-black ring-offset-2 ${
+                  className={`w-10 rounded-full ring ring-offset-base-200 ring-offset-2 ${
                     user.membershipType === "Gold"
-                      ? "ring-yellow-400"
+                      ? "ring-[#D4AF37]"
                       : user.membershipType === "Silver"
-                        ? "ring-gray-300"
-                        : "ring-emerald-400"
+                        ? "ring-[#E5E7EB]"
+                        : "ring-line"
                   }`}
                 >
                   <img alt="profile" src={user.photoUrl} />
@@ -132,21 +139,21 @@ const Navbar = () => {
             </div>
 
             {/* Dropdown */}
-            <ul className="menu menu-sm dropdown-content mt-3 w-52 rounded-xl bg-slate-950 p-2 shadow-xl border border-slate-800">
+            <ul className="menu menu-sm dropdown-content mt-3 w-52 rounded-xl bg-base-300 p-2 shadow-xl border border-line">
               <li>
                 <Link
                   to="/feed"
-                  className="hover:bg-emerald-500 hover:text-black"
+                  className="hover:bg-base-100 hover:text-accent"
                 >
                   <Home size={16} className="mr-2" />
-                  Home
+                  Feed
                 </Link>
               </li>
 
               <li>
                 <Link
                   to="/profile"
-                  className="hover:bg-emerald-500 hover:text-black"
+                  className="hover:bg-base-100 hover:text-accent"
                 >
                   <User size={16} className="mr-2" />
                   Profile
@@ -156,7 +163,7 @@ const Navbar = () => {
               <li>
                 <Link
                   to="/connections"
-                  className="hover:bg-emerald-500 hover:text-black"
+                  className="hover:bg-base-100 hover:text-accent"
                 >
                   <Users size={16} className="mr-2" />
                   Connections
@@ -166,7 +173,7 @@ const Navbar = () => {
               <li>
                 <Link
                   to="/groups"
-                  className="hover:bg-emerald-500 hover:text-black"
+                  className="hover:bg-base-100 hover:text-accent"
                 >
                   <MessagesSquare size={16} className="mr-2" />
                   Groups
@@ -176,7 +183,7 @@ const Navbar = () => {
               <li>
                 <Link
                   to="/board"
-                  className="hover:bg-emerald-500 hover:text-black"
+                  className="hover:bg-base-100 hover:text-accent"
                 >
                   <ClipboardList size={16} className="mr-2" />
                   Board
@@ -186,7 +193,7 @@ const Navbar = () => {
               <li>
                 <Link
                   to="/requests"
-                  className="hover:bg-emerald-500 hover:text-black"
+                  className="hover:bg-base-100 hover:text-accent"
                 >
                   <Inbox size={16} className="mr-2" />
                   Requests
@@ -196,7 +203,7 @@ const Navbar = () => {
               <li>
                 <Link
                   to="/smart-matches"
-                  className="hover:bg-emerald-500 hover:text-black"
+                  className="hover:bg-base-100 hover:text-accent"
                 >
                   <Sparkles size={16} className="mr-2" />
                   Smart Matches
@@ -206,7 +213,7 @@ const Navbar = () => {
               <li>
                 <Link
                   to="/memberships"
-                  className="hover:bg-emerald-500 hover:text-black"
+                  className="hover:bg-base-100 hover:text-accent"
                 >
                   <Crown size={16} className="mr-2" />
                   Memberships
@@ -215,7 +222,7 @@ const Navbar = () => {
 
               <li>
                 <button
-                  className="text-rose-400 font-medium hover:bg-rose-500 hover:text-white"
+                  className="text-error hover:bg-error/10"
                   onClick={handleLogout}
                 >
                   <LogOut size={16} className="mr-2" />
@@ -225,7 +232,7 @@ const Navbar = () => {
             </ul>
           </div>
         </div>
-      )}
+      ) : <Link to="/login" className="btn btn-primary">Login</Link>}
     </div>
   );
 };

@@ -1,3 +1,4 @@
+import { MotionConfig } from "framer-motion";
 import { Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
 import Login from "./components/Login";
@@ -26,8 +27,8 @@ import MyBoard from "./components/MyBoard";
 
 function App() {
   return (
-    <>
-      <Toaster position="top-center" reverseOrder={false} />
+    <MotionConfig reducedMotion="user">
+      <Toaster position="top-center" reverseOrder={false} toastOptions={{ style: { background: "#1A1A1F", color: "#EDEDEF", border: "1px solid #26262C", borderRadius: 12 } }} />
 
       <Routes>
         <Route path="/" element={<Layout />}>
@@ -56,7 +57,7 @@ function App() {
           <Route path="*" element={<Error />} />
         </Route>
       </Routes>
-    </>
+    </MotionConfig>
   );
 }
 

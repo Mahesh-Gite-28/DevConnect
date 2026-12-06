@@ -1,5 +1,6 @@
 // import { Outlet } from "react-router-dom"
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
+import BottomTabBar from "./BottomTabBar";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import axios from "axios";
@@ -36,11 +37,19 @@ const Layout = () => {
     
   }, []);
 
+  const { pathname } = useLocation();
+  const path = pathname.replace(/\/+$/, "");
+  const isChat = path.startsWith("/chat/") || (/^\/groups\/[^/]+$/.test(path) && path !== "/groups/new");
+  const showTabs = userdata && !isChat && path !== "/login";
+
   return (
-    <div>
+    <div className={`min-h-dvh bg-base-200 ${showTabs && pathname === "/" ? "pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0" : ""}`}>
       <Navbar />
-      <Outlet />
-      <Footer />
+      <main className={`pt-14 ${showTabs && pathname !== "/" ? "pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0" : ""}`}>
+        <Outlet />
+      </main>
+      {pathname === "/" && <Footer />}
+      {showTabs && <BottomTabBar />}
     </div>
   );
 };
