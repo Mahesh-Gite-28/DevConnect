@@ -11,7 +11,7 @@ function errorText(err, fallback) {
   return (typeof data === "string" ? data : data?.message) || fallback;
 }
 
-export default function GroupMembers({ group, userId, onGroup, leaving, onClose }) {
+export default function GroupMembers({ group, userId, onGroup, leaving, deleted, onClose }) {
   const dialog = useRef(null);
   const active = useRef(true);
   const navigate = useNavigate();
@@ -19,6 +19,7 @@ export default function GroupMembers({ group, userId, onGroup, leaving, onClose 
   const [connections, setConnections] = useState([]);
   const [selected, setSelected] = useState([]);
   const [confirmLeave, setConfirmLeave] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const [busy, setBusy] = useState(true);
   const admin = group.myRole === "admin";
   const roomLeft = 20 - group.members.length;
@@ -102,11 +103,32 @@ export default function GroupMembers({ group, userId, onGroup, leaving, onClose 
     }
   }
 
+  async function removeGroup() {
+    if (busy || deleted.current) return;
+    setBusy(true);
+    deleted.current = true;
+    try {
+      await axios.delete(endpoint, credentials);
+      if (active.current) {
+        toast.success("Group deleted");
+        navigate("/groups", { replace: true });
+      }
+    } catch (err) {
+      deleted.current = false;
+      if (active.current) toast.error(errorText(err, "Could not delete group"));
+    } finally {
+      if (active.current) setBusy(false);
+    }
+  }
+
   return (
     <dialog ref={dialog} className="modal" aria-labelledby="members-title" onClose={onClose}
       onCancel={event => {
-        if (busy || confirmLeave) event.preventDefault();
-        if (!busy) setConfirmLeave(false);
+        if (busy || confirmLeave || confirmDelete) event.preventDefault();
+        if (!busy) {
+          setConfirmLeave(false);
+          setConfirmDelete(false);
+        }
       }}>
       <div className="modal-box bg-neutral-900 text-white">
         {confirmLeave ? (
@@ -116,6 +138,17 @@ export default function GroupMembers({ group, userId, onGroup, leaving, onClose 
             <div className="modal-action">
               <button type="button" className="btn" disabled={busy} onClick={() => setConfirmLeave(false)}>Cancel</button>
               <button type="button" className="btn btn-error" disabled={busy} onClick={leave}>Leave group</button>
+            </div>
+          </>
+        ) : confirmDelete ? (
+          <>
+            <h2 id="members-title" className="text-lg font-semibold">Delete {group.name}?</h2>
+            <p className="mt-2 text-neutral-300">This permanently deletes the group and all its messages for every member. This cannot be undone.</p>
+            <div className="modal-action">
+              <button type="button" className="btn" disabled={busy} onClick={() => setConfirmDelete(false)}>Cancel</button>
+              <button type="button" className="btn btn-error" disabled={busy} onClick={removeGroup}>
+                {busy ? "Deleting…" : "Delete group"}
+              </button>
             </div>
           </>
         ) : (
@@ -172,6 +205,15 @@ export default function GroupMembers({ group, userId, onGroup, leaving, onClose 
                   </button>
                 </fieldset>
               </fieldset>
+            )}
+            {admin && (
+              <div className="mt-5 border-t border-neutral-700 pt-4">
+                <h3 className="font-semibold text-error">Delete group</h3>
+                <p className="mt-1 text-sm text-neutral-400">Permanently delete this group and all its messages for every member.</p>
+                <button type="button" className="btn btn-error btn-sm mt-2" disabled={busy} onClick={() => setConfirmDelete(true)}>
+                  Delete group
+                </button>
+              </div>
             )}
             <div className="modal-action">
               <button type="button" className="btn btn-error" disabled={busy} onClick={() => setConfirmLeave(true)}>Leave group</button>

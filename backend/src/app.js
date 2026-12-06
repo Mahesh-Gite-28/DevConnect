@@ -39,6 +39,7 @@ const requestRouter = require("./routes/request");
 const userRouter = require("./routes/user");
 const paymentRouter = require("./routes/payment");
 const chatRouter=require("./routes/chat");
+const groupRouter = require("./routes/group");
 const aiRouter = require("./routes/ai");
 
 
@@ -49,10 +50,11 @@ app.use("/", userRouter);
 app.use("/", paymentRouter);
 app.use("/",chatRouter);
 app.use("/", aiRouter);
+app.use("/", groupRouter);
 
 const server = http.createServer(app);
 
-initiallizeSocket(server);
+app.set("io", initiallizeSocket(server));
 
 connectDB()
   .then(() => {

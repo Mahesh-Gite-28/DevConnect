@@ -9,7 +9,25 @@ authRouter.post("/signup", async (req, res) => {
   try {
     validateSignUpData(req);
 
-    const user = new User(req.body);
+    const allowedSignUpFields = [
+      "firstName",
+      "lastName",
+      "emailID",
+      "password",
+      "age",
+      "gender",
+      "about",
+      "skills",
+    ];
+
+    const userData = {};
+    allowedSignUpFields.forEach((field) => {
+      if (req.body[field] !== undefined) {
+        userData[field] = req.body[field];
+      }
+    });
+
+    const user = new User(userData);
 
     user.password = await user.gethash();
 
@@ -46,6 +64,12 @@ authRouter.post("/signup", async (req, res) => {
 authRouter.post("/login", async (req, res) => {
   try {
     const { emailID, password } = req.body;
+
+    if (typeof emailID !== "string" || typeof password !== "string") {
+      return res.status(400).json({
+        errors: "Email and password must be valid strings",
+      });
+    }
 
     const user = await User.findOne({ emailID });
 

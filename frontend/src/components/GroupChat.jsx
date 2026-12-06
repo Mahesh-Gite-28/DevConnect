@@ -18,6 +18,7 @@ function GroupConversation({ groupId }) {
   const [group, setGroup] = useState(null);
   const [membersOpen, setMembersOpen] = useState(false);
   const leaving = useRef(false);
+  const deleted = useRef(false);
   const [messages, setMessages] = useState([]);
   const [olderCursor, setOlderCursor] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -106,6 +107,11 @@ function GroupConversation({ groupId }) {
       else toast.error("You were removed from this group");
       navigate("/groups", { replace: true });
     });
+    socket.on("groupDeleted", event => {
+      if (event.groupId !== groupId || deleted.current) return;
+      toast.error("This group was deleted by the admin");
+      navigate("/groups", { replace: true });
+    });
     return () => {
       controller.abort();
       pageRequest.current?.abort();
@@ -183,7 +189,7 @@ function GroupConversation({ groupId }) {
           </button>
         </header>
         {membersOpen && <GroupMembers group={group} userId={userId} onGroup={setGroup}
-          leaving={leaving} onClose={() => setMembersOpen(false)} />}
+          leaving={leaving} deleted={deleted} onClose={() => setMembersOpen(false)} />}
 
         <div ref={viewport} className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4 [overflow-anchor:none]">
           {olderCursor && (

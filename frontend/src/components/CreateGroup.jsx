@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { BASE_URL } from "../utils/constants";
@@ -8,6 +8,7 @@ const MAX_SELECTED = 19;
 
 export default function CreateGroup() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [connections, setConnections] = useState(null);
   const [loadError, setLoadError] = useState("");
   const [name, setName] = useState("");
@@ -33,6 +34,12 @@ export default function CreateGroup() {
   }
 
   const canCreate = name.trim().length > 0 && memberIds.length > 0 && memberIds.length <= MAX_SELECTED && !submitting;
+
+  function cancel() {
+    if (submitting) return;
+    if (location.key !== "default") navigate(-1);
+    else navigate("/groups");
+  }
 
   async function submit(event) {
     event.preventDefault();
@@ -75,9 +82,14 @@ export default function CreateGroup() {
             ))
           )}
         </fieldset>
-        <button type="submit" className="btn btn-primary self-end" disabled={!canCreate}>
-          {submitting ? "Creating…" : "Create"}
-        </button>
+        <div className="flex justify-end gap-3">
+          <button type="button" className="btn btn-ghost" disabled={submitting} onClick={cancel}>
+            Cancel
+          </button>
+          <button type="submit" className="btn btn-primary" disabled={!canCreate}>
+            {submitting ? "Creating…" : "Create"}
+          </button>
+        </div>
       </form>
     </main>
   );
