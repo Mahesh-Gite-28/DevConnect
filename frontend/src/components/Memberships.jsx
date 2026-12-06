@@ -24,21 +24,21 @@ const Membership = () => {
   // 🟢 If user already premium → show active membership
   if (user?.membershipType !== "free") {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center text-white px-4">
+      <div className="min-h-[calc(100dvh-3.5rem)] flex items-center justify-center text-base-content px-4">
         <div
-          className={`w-full max-w-md p-8 rounded-2xl text-center shadow-lg
+          className={`panel w-full max-w-md p-8 rounded-2xl text-center shadow-lg
           ${
             user.membershipType === "Gold"
-              ? "border-2 border-yellow-400 shadow-yellow-500/30"
-              : "border-2 border-gray-300"
+              ? "border-[#D4AF37]"
+              : "border-[#9CA3AF]"
           }`}
         >
           <h2 className="text-2xl font-bold mb-4 flex items-center justify-center gap-2">
-            <Crown className="w-6 h-6 text-yellow-400" />
+            <Crown className="w-6 h-6 text-warning" />
             {user.membershipType} Membership Active
           </h2>
 
-          <p className="text-neutral-400 mb-4">
+          <p className="text-muted mb-4">
             Your membership expires on:
           </p>
 
@@ -52,15 +52,15 @@ const Membership = () => {
 
   // 🟢 If user is Free → show plans
   return (
-    <div className="min-h-screen bg-gradient-to-br from-neutral-900 via-black to-neutral-900 flex items-center justify-center px-4">
+    <div className="min-h-[calc(100dvh-3.5rem)] py-8 flex items-center justify-center px-4">
       <div className="max-w-6xl w-full">
 
         {/* Heading */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-white">
-            Upgrade Your <span className="text-emerald-500">DevConnect</span>
+          <h1 className="font-mono text-3xl font-semibold text-base-content">
+            Upgrade Your <span className="text-accent">DevConnect</span>
           </h1>
-          <p className="text-neutral-400 mt-3">
+          <p className="text-muted mt-3">
             Get more visibility & premium benefits.
           </p>
         </div>
@@ -69,48 +69,48 @@ const Membership = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
           {/* 🥈 Silver Plan */}
-          <div className="relative rounded-2xl bg-gradient-to-b from-neutral-800 to-neutral-900 border border-neutral-700 p-8 hover:scale-[1.02] transition-all duration-300">
-            <h2 className="text-2xl font-semibold text-white mb-2">
+          <div className="panel relative p-6 border-[#9CA3AF]">
+            <h2 className="text-2xl font-semibold text-base-content mb-2">
               Silver Membership
             </h2>
 
-            <p className="text-neutral-400 mb-6">
+            <p className="text-muted mb-6">
               Better visibility & recognition
             </p>
 
             <div className="mb-6">
-              <span className="text-4xl font-bold text-white">₹499</span>
-              <span className="text-neutral-400"> / 3 months</span>
+              <span className="font-mono text-3xl font-semibold text-base-content">₹499</span>
+              <span className="text-muted"> / 3 months</span>
             </div>
 
-            <ul className="space-y-3 text-neutral-300">
+            <ul className="space-y-3 text-muted">
               <li className="flex gap-2">
-                <CheckCircle className="text-emerald-500 w-5 h-5" />
+                <CheckCircle className="text-accent w-5 h-5" />
                 Silver Badge on Profile
               </li>
               <li className="flex gap-2">
-                <CheckCircle className="text-emerald-500 w-5 h-5" />
+                <CheckCircle className="text-accent w-5 h-5" />
                 Higher Feed Priority than Free Users
               </li>
               <li className="flex gap-2">
-                <CheckCircle className="text-emerald-500 w-5 h-5" />
+                <CheckCircle className="text-accent w-5 h-5" />
                 Membership Expiry Tracking
               </li>
             </ul>
 
             <button
               onClick={() => handleBuyClick("Silver")}
-              className="btn btn-outline border-emerald-500 text-emerald-500 hover:bg-emerald-500 hover:text-black w-full mt-8"
+              className="btn btn-outline border-primary text-accent hover:bg-primary hover:text-primary-content w-full mt-8"
             >
               Choose Silver
             </button>
           </div>
 
           {/* 🥇 Gold Plan */}
-          <div className="relative rounded-2xl bg-gradient-to-b from-yellow-400 via-yellow-500 to-yellow-600 p-8 text-black shadow-2xl hover:scale-[1.04] transition-all duration-300">
+          <div className="panel relative p-6 border-[#D4AF37] shadow-[0_0_18px_rgba(212,175,55,.12)] lg:-translate-y-1">
 
             {/* Badge */}
-            <div className="absolute -top-4 right-6 bg-black text-yellow-400 px-4 py-1 rounded-full text-sm font-semibold flex items-center gap-1">
+            <div className="absolute -top-4 right-6 bg-base-200 text-warning px-4 py-1 rounded-full text-sm font-semibold flex items-center gap-1">
               <Sparkles className="w-4 h-4" />
               Most Popular
             </div>
@@ -125,7 +125,7 @@ const Membership = () => {
             </p>
 
             <div className="mb-6">
-              <span className="text-4xl font-bold">₹999</span>
+              <span className="font-mono text-3xl font-semibold">₹999</span>
               <span className="opacity-80"> / 6 months</span>
             </div>
 
@@ -150,7 +150,7 @@ const Membership = () => {
 
             <button
               onClick={() => handleBuyClick("Gold")}
-              className="btn bg-black text-yellow-400 hover:bg-neutral-900 w-full mt-8"
+              className="btn btn-primary w-full mt-8"
             >
               Go Gold 🚀
             </button>

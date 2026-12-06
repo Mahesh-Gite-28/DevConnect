@@ -1,3 +1,5 @@
+import { Users, BriefcaseBusiness, Sprout, Network } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
@@ -26,22 +28,22 @@ const carouselItems = [
 
 const features = [
   {
-    icon: "👥",
+    icon: <Users size={20} strokeWidth={1.75} />,
     title: "Match with Developers",
     description: "Find developers who share your tech stack and interests",
   },
   {
-    icon: "💼",
+    icon: <BriefcaseBusiness size={20} strokeWidth={1.75} />,
     title: "Project Collaboration",
     description: "Start or join exciting projects that match your skills",
   },
   {
-    icon: "🌟",
+    icon: <Sprout size={20} strokeWidth={1.75} />,
     title: "Skill Growth",
     description: "Learn from peers and enhance your coding abilities",
   },
   {
-    icon: "🤝",
+    icon: <Network size={20} strokeWidth={1.75} />,
     title: "Network Building",
     description: "Build meaningful connections in the tech community",
   },
@@ -84,38 +86,40 @@ const Home = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0f0f14] via-[#15151f] to-[#0f0f14]">
+    <div className="min-h-dvh bg-base-200">
       {/* Hero Section */}
       <AIChatbot/>
-      <div className="pt-24 pb-16 px-4 flex flex-col items-center justify-center gap-10">
+      <div className="hero-glow pt-6 md:pt-8 pb-10 px-4 flex flex-col items-center justify-center gap-10">
         <motion.div
-          className="max-w-3xl text-center"
-          initial={{ opacity: 0, y: 40 }}
+          className="w-full max-w-3xl pt-8 text-center"
+          initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
+          transition={{ duration: .22 }}
         >
           <h1
-            className="text-4xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-white via-emerald-300 to-white
- bg-clip-text text-transparent"
+            className="min-h-[2.3em] md:min-h-[1.15em] text-balance mb-4"
           >
             {displayText}
           </h1>
 
-          <p className="text-gray-400 italic text-sm mb-6">
-            Built by developers, for developers. 🌿
+          <p className="text-muted text-sm mb-6">
+            Built by developers, for developers.
           </p>
 
           <motion.div
             key={carouselIndex}
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-lg text-gray-200 font-medium mb-6"
+            className="text-lg text-base-content font-medium mb-6"
           >
             {carouselItems[carouselIndex]}
           </motion.div>
 
-          {/* Scrolling tags */}
+          <div className="mb-8 flex justify-center gap-3">
+            <Link className="btn btn-primary" to={userdata ? "/feed" : "/login"}>Get started</Link>
+            <a className="btn" href="#features">Explore</a>
+          </div>
           <div className="overflow-hidden whitespace-nowrap mb-10">
             <motion.div
               className="inline-block"
@@ -125,7 +129,7 @@ const Home = () => {
               {tags.map((tag, idx) => (
                 <span
                   key={idx}
-                  className="mx-3 text-sm text-emerald-300 bg-white/5 px-3 py-1 rounded-full inline-block border border-white/10"
+                  className="skill-chip mx-1"
                 >
                   #{tag}
                 </span>
@@ -136,33 +140,30 @@ const Home = () => {
       </div>
 
       {/* Features Section */}
-      <motion.section
-        className="py-16 px-4"
+      <motion.section id="features"
+        className="py-10 px-4 md:px-6"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.5 }}
       >
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold text-center text-gray-100 mb-12">
+          <h2 className="text-3xl font-bold text-center text-base-content mb-12">
             Why Choose DevConnect?
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {features.map((feature, idx) => (
               <motion.div
                 key={idx}
-                className="bg-white/5 backdrop-blur-sm p-6 rounded-xl border border-white/10 shadow-lg"
-                whileHover={{
-                  scale: 1.05,
-                  boxShadow: "0px 0px 25px rgba(16, 185, 129, 0.25)",
-                }}
-                transition={{ type: "spring", stiffness: 300 }}
+                className="panel p-6 hover:border-[#3A3A45]"
+                whileHover={{ y: -1 }}
+                transition={{ duration: .15 }}
               >
-                <div className="text-4xl mb-4">{feature.icon}</div>
-                <h3 className="text-xl font-semibold text-gray-100 mb-2">
+                <div className="mb-4 flex size-10 items-center justify-center rounded-lg bg-base-300 text-accent">{feature.icon}</div>
+                <h3 className="text-xl font-semibold text-base-content mb-2">
                   {feature.title}
                 </h3>
-                <p className="text-gray-400">{feature.description}</p>
+                <p className="text-muted">{feature.description}</p>
               </motion.div>
             ))}
           </div>
@@ -170,34 +171,34 @@ const Home = () => {
       </motion.section>
 
       {/* Statistics Section */}
-      <section className="py-16 px-4 bg-white/5">
+      <section className="py-10 px-4 md:px-6 bg-base-100">
         <div className="max-w-6xl mx-auto text-center">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-6">
-              <h3 className="text-4xl font-bold text-emerald-400 mb-2">
+              <h3 className="font-mono text-3xl font-semibold text-accent mb-2">
                 5000+
               </h3>
-              <p className="text-gray-400">Active Developers</p>
+              <p className="text-muted">Active Developers</p>
             </div>
             <div className="p-6">
-              <h3 className="text-4xl font-bold text-violet-400 mb-2">1000+</h3>
-              <p className="text-gray-400">Successful Matches</p>
+              <h3 className="font-mono text-3xl font-semibold text-accent mb-2">1000+</h3>
+              <p className="text-muted">Successful Matches</p>
             </div>
             <div className="p-6">
-              <h3 className="text-4xl font-bold text-teal-400 mb-2">50+</h3>
-              <p className="text-gray-400">Projects Launched</p>
+              <h3 className="font-mono text-3xl font-semibold text-secondary mb-2">50+</h3>
+              <p className="text-muted">Projects Launched</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* Final CTA Section */}
-      <section className="py-16 px-4">
+      <section className="py-10 px-4 md:px-6">
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-gray-100 mb-6">
+          <h2 className="text-3xl font-bold text-base-content mb-6">
             Ready to find your perfect dev match?
           </h2>
-          <p className="text-gray-400 mb-8">
+          <p className="text-muted mb-8">
             Join thousands of developers who have already found their ideal
             collaborators
           </p>
@@ -210,9 +211,9 @@ const Home = () => {
                 navigate("/login"); // not logged in
               }
             }}
-            className="px-10 py-4 bg-gradient-to-r from-emerald-400 to-teal-400 text-gray-900 font-bold rounded-xl text-lg shadow-xl hover:scale-105 transition-transform duration-200 hover:shadow-emerald-500/30"
+            className="btn btn-primary"
           >
-            🚀 Get Started Now
+            Get started
           </button>
         </div>
       </section>

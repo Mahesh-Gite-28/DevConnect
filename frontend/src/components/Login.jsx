@@ -71,16 +71,21 @@ const Login = () => {
 
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-black px-4">
-      <div className="w-full max-w-md">
-        <div className="card bg-slate-950 border border-slate-800 shadow-xl">
+    <div className="min-h-[calc(100dvh-3.5rem)] flex items-center justify-center gap-12 px-4 py-8 md:px-6">
+      <aside className="hero-glow hidden min-h-96 w-full max-w-sm flex-col justify-end rounded-[20px] border border-line p-8 md:flex">
+        <img src="/DevLogo.png" alt="" className="mb-auto size-12 rounded-full" />
+        <h1>Dev<span className="text-accent">Connect</span></h1>
+        <p className="mt-3 text-muted">Find developers who share your stack. Build something together.</p>
+      </aside>
+      <div className="w-full max-w-[400px]">
+        <div className="card panel">
           <div className="card-body gap-4">
             {/* Header */}
             <div className="text-center">
-              <h2 className="text-3xl font-bold text-white">
+              <h2 className="text-3xl font-bold text-base-content">
                 {isLogin ? "Welcome Back" : "Create Account"}
               </h2>
-              <p className="text-slate-400 mt-1 text-sm">
+              <p className="text-muted mt-1 text-sm">
                 {isLogin
                   ? "Login to continue your journey"
                   : "Join DevConnect and start connecting"}
@@ -96,14 +101,14 @@ const Login = () => {
                     placeholder="First name"
                     value={firstName}
                     onChange={(e) => setfirstName(e.target.value)}
-                    className="input input-bordered w-full bg-slate-900 border-slate-800 text-white placeholder-slate-500"
+                    className="input input-bordered w-full bg-base-100 border-line text-base-content placeholder-muted"
                   />
                   <input
                     type="text"
                     placeholder="Last name"
                     value={lastName}
                     onChange={(e) => setlastName(e.target.value)}
-                    className="input input-bordered w-full bg-slate-900 border-slate-800 text-white placeholder-slate-500"
+                    className="input input-bordered w-full bg-base-100 border-line text-base-content placeholder-muted"
                   />
                 </>
               )}
@@ -114,7 +119,7 @@ const Login = () => {
                 placeholder="Email"
                 value={emailID}
                 onChange={(e) => setemailID(e.target.value)}
-                className="input input-bordered w-full bg-slate-900 border-slate-800 text-white placeholder-slate-500"
+                className="input input-bordered w-full bg-base-100 border-line text-base-content placeholder-muted"
               />
 
               {/* 🔹 PASSWORD */}
@@ -124,23 +129,24 @@ const Login = () => {
                   placeholder="Password"
                   value={password}
                   onChange={(e) => setpassword(e.target.value)}
-                  className="input input-bordered w-full bg-slate-900 border-slate-800 text-white placeholder-slate-500 pr-12"
+                  className="input input-bordered w-full bg-base-100 border-line text-base-content placeholder-muted pr-12"
                 />
                 <button
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-white"
+                  className="absolute inset-y-0 right-3 flex items-center text-muted hover:text-base-content"
                 >
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
 
               {error && (
-                <p className="text-red-400 text-sm text-center">{error}</p>
+                <p className="text-error text-sm text-center">{error}</p>
               )}
 
               <button
-                className="btn w-full mt-2 bg-emerald-500 hover:bg-emerald-600 border-none text-black"
+                className="btn btn-primary w-full mt-2"
                 onClick={onSubmitHandler}
               >
                 {isLogin ? "Login" : "Sign Up"}
@@ -148,7 +154,7 @@ const Login = () => {
             </div>
 
             {/* Toggle */}
-            <div className="text-center text-sm text-slate-400 mt-2">
+            <div className="text-center text-sm text-muted mt-2">
               {isLogin ? (
                 <>
                   New user?
@@ -157,7 +163,7 @@ const Login = () => {
                       setisLogin(false);
                       Seterror("");
                     }}
-                    className="ml-1 font-semibold text-emerald-400 hover:underline"
+                    className="ml-1 font-semibold text-accent hover:underline"
                   >
                     Create an account
                   </button>
@@ -170,7 +176,7 @@ const Login = () => {
                       setisLogin(true);
                       Seterror("");
                     }}
-                    className="ml-1 font-semibold text-emerald-400 hover:underline"
+                    className="ml-1 font-semibold text-accent hover:underline"
                   >
                     Log in
                   </button>

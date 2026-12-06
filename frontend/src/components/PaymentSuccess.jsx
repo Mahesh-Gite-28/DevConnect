@@ -5,30 +5,30 @@ const PaymentSuccess = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-50 via-base-200 to-green-100 px-4">
+    <div className="min-h-[calc(100dvh-3.5rem)] flex items-center justify-center px-4 py-6">
       
-      <div className="bg-base-100 rounded-3xl shadow-2xl max-w-md w-full text-center p-8 transition-all duration-300 hover:scale-[1.02]">
+      <div className="panel max-w-[420px] w-full text-center p-6">
         
         {/* Success Icon */}
         <div className="flex justify-center">
-          <div className="bg-green-100 p-4 rounded-full animate-bounce">
-            <CheckCircle className="w-14 h-14 text-green-600" />
+          <div className="bg-success/10 p-4 rounded-full">
+            <CheckCircle className="w-14 h-14 text-success" />
           </div>
         </div>
 
         {/* Heading */}
-        <h2 className="text-3xl font-bold mt-6 text-green-700">
-          Payment Successful 🎉
+        <h2 className="text-3xl font-bold mt-6 text-success">
+          Payment Successful
         </h2>
 
         {/* Description */}
-        <p className="text-gray-500 mt-3">
+        <p className="text-muted mt-3">
           Thank you for upgrading your <span className="font-semibold text-primary">DevConnect</span> membership.
         </p>
 
         {/* Info Box */}
-        <div className="bg-blue-50 border border-blue-200 rounded-xl p-3 mt-5 text-sm text-blue-700">
-          🚀 Your membership will be activated within a few seconds.  
+        <div className="bg-base-300 rounded-lg p-3 mt-5 text-sm text-muted">
+          Your membership will be activated within a few seconds.  
           Please don’t refresh the page.
         </div>
 
@@ -41,7 +41,7 @@ const PaymentSuccess = () => {
         </button>
 
         {/* Footer Note */}
-        <p className="text-xs text-gray-400 mt-5">
+        <p className="text-xs text-muted mt-5">
           If your membership does not activate within 2 minutes, please contact support.
         </p>
       </div>

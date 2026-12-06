@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 
 const Error = () => {
@@ -14,28 +14,30 @@ const Error = () => {
   };
 
   return (
-    <div className="w-screen h-screen flex items-center justify-center bg-white px-4">
-      <div className="max-w-md text-center">
+    <div className="min-h-[calc(100dvh-3.5rem)] dot-grid flex items-center justify-center px-4">
+      <div className="panel max-w-md p-6 text-center">
         <img
           src="/shark.jpg"
           alt="Unexpected error"
-          className="mx-auto mb-6 w-60"
+          className="mx-auto mb-6 w-full max-w-[280px] rounded-2xl"
         />
 
-        <h1 className="text-3xl font-semibold text-gray-900 mb-3">
+        <p className="mb-2 font-mono text-accent">404</p>
+        <h1 className="text-3xl font-semibold text-base-content mb-3">
           Page not found
         </h1>
 
-        <p className="text-gray-600 text-base mb-6">
+        <p className="text-muted text-base mb-6">
           The page you’re trying to visit doesn’t exist.
         </p>
 
         <button
           onClick={handleReload}
-          className="px-5 py-2 rounded-md bg-black text-white text-sm hover:bg-gray-800 transition"
+          className="btn btn-primary"
         >
           Reload
         </button>
+        <Link className="btn ml-2" to="/">Home</Link>
       </div>
     </div>
   );
