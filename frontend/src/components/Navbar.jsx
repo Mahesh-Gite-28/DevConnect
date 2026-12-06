@@ -80,7 +80,7 @@ const Navbar = () => {
             <Search size={16} className="text-gray-400 mr-2" />
             <input
               type="text"
-              placeholder="Search users..."
+              placeholder="Search users by name"
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
               className="bg-transparent outline-none text-sm text-white placeholder-gray-500 w-40"

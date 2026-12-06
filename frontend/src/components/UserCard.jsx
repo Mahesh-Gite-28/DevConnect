@@ -2,8 +2,11 @@ import axios from "axios";
 import { BASE_URL } from "../utils/constants";
 import { useDispatch } from "react-redux";
 import { removeonefeed } from "../utils/feedSlice";
+import { Link } from "react-router-dom";
 
 const UserCard = ({ data, onAction }) => {
+  const dispatch = useDispatch();
+
   if (!data) return null;
 
   const {
@@ -17,9 +20,8 @@ const UserCard = ({ data, onAction }) => {
     _id,
     membershipType,
     matchScore,
+    relationship,
   } = data;
-
-  const dispatch = useDispatch();
 
   const handleRequest = async (status, _id) => {
     try {
@@ -120,19 +122,43 @@ const UserCard = ({ data, onAction }) => {
 
           {/* 🔘 Buttons */}
           <div className="card-actions justify-between pt-4">
-            <button
-              className="btn btn-error btn-sm"
-              onClick={() => handleRequest("ignored", _id)}
-            >
-              Ignore
-            </button>
+            {(relationship === undefined || relationship === "none") && (
+              <>
+                <button
+                  className="btn btn-error btn-sm"
+                  onClick={() => handleRequest("ignored", _id)}
+                >
+                  Ignore
+                </button>
 
-            <button
-              className="btn btn-success btn-sm"
-              onClick={() => handleRequest("interested", _id)}
-            >
-              Interested
-            </button>
+                <button
+                  className="btn btn-success btn-sm"
+                  onClick={() => handleRequest("interested", _id)}
+                >
+                  Interested
+                </button>
+              </>
+            )}
+
+            {relationship === "connected" && (
+              <Link to={`/chat/${_id}`}>
+                <button className="btn btn-primary btn-sm">
+                  Message
+                </button>
+              </Link>
+            )}
+
+            {relationship === "sent" && (
+              <button className="btn btn-sm" disabled>
+                Requested
+              </button>
+            )}
+
+            {relationship === "received" && (
+              <p className="text-sm text-gray-300">
+                Sent you a request
+              </p>
+            )}
           </div>
         </div>
       </div>

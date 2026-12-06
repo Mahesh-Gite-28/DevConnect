@@ -7,6 +7,8 @@ const ConnectionRequest = require("../Models/connectionRequest");
 
 const User = require("../Models/User");
 
+const { escapeRegex } = require("../utils/escapeRegex");
+
 const USER_SAFE_DATA =
   "firstName lastName photoUrl age gender about skills membershipType membershipExpiry";
 
@@ -150,77 +152,81 @@ userRouter.get("/user/search", userauth, async (req, res) => {
     const { query } = req.query;
 
     // 🔐 Validation
-    if (!query) {
+    if (typeof query !== "string") {
       return res.status(400).json({ message: "Search query required" });
     }
 
-    const safeQuery = query.trim();
+    const q = query.trim().slice(0, 50).toLowerCase();
 
-    if (safeQuery === "") {
+    if (q === "") {
       return res.status(400).json({ message: "Search query required" });
     }
 
     // 📄 Pagination
-    const page = parseInt(req.query.page) || 1;
+    const page = Math.max(1, parseInt(req.query.page, 10) || 1);
     const limit = 9;
     const skip = (page - 1) * limit;
 
-    // 🔍 Split query words
-    const words = safeQuery.split(" ").filter(Boolean);
+    // 🔍 Split into max 3 tokens, each must match firstName or lastName
+    const tokens = q.split(/\s+/).slice(0, 3);
 
-    let nameCondition;
+    const nameCondition = {
+      $and: tokens.map((token) => {
+        const re = new RegExp("(^|\\s)" + escapeRegex(token), "i");
+        return {
+          $or: [
+            { firstName: { $regex: re } },
+            { lastName: { $regex: re } }
+          ]
+        };
+      })
+    };
 
-    // 🟢 Single word search
-    if (words.length === 1) {
-      nameCondition = {
-        $or: [
-          { firstName: { $regex: "^" + words[0], $options: "i" } },
-          { lastName: { $regex: "^" + words[0], $options: "i" } }
-        ]
-      };
-    }
-
-    // 🟢 Two words search (rahul sharma)
-    else {
-      nameCondition = {
-        $and: [
-          { firstName: { $regex: "^" + words[0], $options: "i" } },
-          { lastName: { $regex: "^" + words[1], $options: "i" } }
-        ]
-      };
-    }
-
-    // 1️⃣ Get all connection records of logged-in user
-    const connectionRequests = await ConnectionRequest.find({
-      $or: [
-        { fromUserId: loggedInUserId },
-        { toUserId: loggedInUserId }
-      ]
-    }).select("fromUserId toUserId");
-
-    // 2️⃣ Build exclude list
-    const excludeUsers = connectionRequests.map((conn) =>
-      conn.fromUserId.toString() === loggedInUserId.toString()
-        ? conn.toUserId
-        : conn.fromUserId
-    );
-
-    // 3️⃣ Final Query
+    // 1️⃣ Final Query (exclude only the logged-in user)
     const users = await User.find({
-      $and: [
-        nameCondition,
-        {
-          _id: { $nin: [...excludeUsers, loggedInUserId] }
-        }
-      ]
+      $and: [nameCondition, { _id: { $ne: loggedInUserId } }]
     })
-      .select(
-        "firstName lastName photoUrl age gender about skills membershipType"
-      )
+      .select(USER_SAFE_DATA)
+      .sort({ firstName: 1, _id: 1 })
       .skip(skip)
       .limit(limit);
 
-    res.status(200).json(users);
+    // 2️⃣ Relationship lookup (single query)
+    const ids = users.map((u) => u._id);
+
+    const connectionRequests = await ConnectionRequest.find({
+      $or: [
+        { fromUserId: loggedInUserId, toUserId: { $in: ids } },
+        { fromUserId: { $in: ids }, toUserId: loggedInUserId }
+      ]
+    });
+
+    const relationshipMap = new Map();
+    const me = loggedInUserId.toString();
+
+    connectionRequests.forEach((conn) => {
+      const from = conn.fromUserId.toString();
+      const to = conn.toUserId.toString();
+      const otherId = from === me ? to : from;
+
+      let relationship = "other";
+
+      if (conn.status === "accept") {
+        relationship = "connected";
+      } else if (conn.status === "interested") {
+        relationship = from === me ? "sent" : "received";
+      }
+
+      relationshipMap.set(otherId, relationship);
+    });
+
+    const data = users.map((user) => {
+      const obj = user.toObject();
+      obj.relationship = relationshipMap.get(user._id.toString()) || "none";
+      return obj;
+    });
+
+    res.status(200).json(data);
 
   } catch (err) {
     console.error("SEARCH ERROR:", err);
