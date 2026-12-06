@@ -86,43 +86,44 @@ const Navbar = () => {
           <Link to="/smart-matches" aria-label="Smart matches" className="btn btn-circle btn-ghost hidden md:flex"><Sparkles size={18} /></Link>
           <form
             onSubmit={handleSearch}
-            className={`absolute inset-x-4 top-14 items-center rounded-lg border border-line bg-base-100 px-3 md:inset-x-auto md:left-1/2 md:top-2 md:flex md:w-80 md:-translate-x-1/2 ${mobileSearch ? "flex" : "hidden"}`}
+            className={`absolute inset-x-4 top-14 items-center rounded-lg border border-line bg-base-100 px-3 md:inset-x-auto md:left-1/2 md:top-[5px] md:flex md:w-80 md:-translate-x-1/2 ${mobileSearch ? "flex" : "hidden"}`}
           >
-            <Search size={16} className="text-muted mr-2" />
+            <Search size={16} className="mr-2 hidden text-muted md:block" />
             <input
               aria-label="Search users by name"
+              enterKeyHint="search"
               type="text"
               placeholder="Search users by name"
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
-              className="h-10 min-w-0 flex-1 bg-transparent text-sm placeholder:text-muted"
+              className="h-11 min-w-0 flex-1 bg-transparent text-sm placeholder:text-muted"
             />
+            <button type="submit" aria-label="Submit user search" className="btn btn-circle btn-ghost md:hidden"><Search size={18} /></button>
           </form>
 
           <div className="dropdown dropdown-end">
             <div className="flex items-center gap-3">
-              {/* Welcome Text + Badge */}
-                  {user.membershipType === "Gold" && (
-                    <Crown
-                      size={16}
-                      className="text-[#D4AF37]"
-                    />
-                  )}
+              {/* Membership badge */}
+              {user.membershipType === "Gold" && (
+                <Crown
+                  size={16}
+                  className="text-[#D4AF37]"
+                />
+              )}
 
-                  {user.membershipType === "Silver" && (
-                    <Crown
-                      size={16}
-                      className="text-[#E5E7EB]"
-                    />
-                  )}
-
+              {user.membershipType === "Silver" && (
+                <Crown
+                  size={16}
+                  className="text-[#E5E7EB]"
+                />
+              )}
 
               {/* Avatar */}
               <div
                 tabIndex={0}
                 role="button"
                 aria-label="Open account menu"
-                className="btn btn-ghost btn-circle avatar hover:scale-105 transition-transform"
+                className="btn btn-ghost btn-circle avatar"
               >
                 <div
                   className={`w-10 rounded-full ring ring-offset-base-200 ring-offset-2 ${

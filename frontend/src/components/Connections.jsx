@@ -38,10 +38,11 @@ const Connections = () => {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 md:px-6 md:py-8">
-      <h2 className="text-2xl font-bold mb-4">Connections</h2>
-
-      <div className=" flex flex-col gap-4">
-        <Link to="/groups/new" className="btn btn-sm btn-primary self-end">Create group</Link>
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div><h1>Connections</h1><p className="mt-1 text-muted">Message the developers in your network.</p></div>
+        <Link to="/groups/new" className="btn btn-sm btn-primary">Create group</Link>
+      </header>
+      <div className="flex flex-col gap-4">
         {userconnection.length === 0 && (
           <div className="empty-state dot-grid"><Users /><h2>No connections yet</h2><p className="text-muted">New connections start in your feed.</p></div>
         )}
@@ -82,8 +83,8 @@ const Connections = () => {
               )}
             </div>
 
-            <Link className="col-start-2 sm:col-start-auto" to={`/chat/${connection._id}`}>
-              <button className="btn btn-sm">Message</button>
+            <Link className="btn btn-sm col-start-2 justify-self-start sm:col-start-auto" to={`/chat/${connection._id}`}>
+              Message
             </Link>
           </div>
         ))}

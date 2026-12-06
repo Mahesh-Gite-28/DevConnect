@@ -4,7 +4,7 @@ import { useDispatch } from "react-redux";
 import { addUser } from "../utils/userSlice";
 import { useNavigate } from "react-router-dom";
 import { BASE_URL } from "../utils/constants";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, GitBranch, Code2, Braces } from "lucide-react";
 import toast from "react-hot-toast";
 
 const Login = () => {
@@ -73,7 +73,12 @@ const Login = () => {
   return (
     <div className="min-h-[calc(100dvh-3.5rem)] flex items-center justify-center gap-12 px-4 py-8 md:px-6">
       <aside className="hero-glow hidden min-h-96 w-full max-w-sm flex-col justify-end rounded-[20px] border border-line p-8 md:flex">
-        <img src="/DevLogo.png" alt="" className="mb-auto size-12 rounded-full" />
+        <div aria-hidden="true" className="brand-network">
+          <div className="brand-node"><Code2 size={20} /></div>
+          <div className="brand-node"><GitBranch size={20} /></div>
+          <div className="brand-node"><Braces size={20} /></div>
+          <img src="/DevLogo.png" alt="" className="relative size-14 rounded-full border border-line" />
+        </div>
         <h1>Dev<span className="text-accent">Connect</span></h1>
         <p className="mt-3 text-muted">Find developers who share your stack. Build something together.</p>
       </aside>
@@ -98,14 +103,14 @@ const Login = () => {
                 <>
                   <input
                     type="text"
-                    placeholder="First name"
+                    aria-label="First name" placeholder="First name"
                     value={firstName}
                     onChange={(e) => setfirstName(e.target.value)}
                     className="input input-bordered w-full bg-base-100 border-line text-base-content placeholder-muted"
                   />
                   <input
                     type="text"
-                    placeholder="Last name"
+                    aria-label="Last name" placeholder="Last name"
                     value={lastName}
                     onChange={(e) => setlastName(e.target.value)}
                     className="input input-bordered w-full bg-base-100 border-line text-base-content placeholder-muted"
@@ -116,7 +121,7 @@ const Login = () => {
               {/* 🔹 EMAIL */}
               <input
                 type="email"
-                placeholder="Email"
+                aria-label="Email" placeholder="Email"
                 value={emailID}
                 onChange={(e) => setemailID(e.target.value)}
                 className="input input-bordered w-full bg-base-100 border-line text-base-content placeholder-muted"
@@ -126,7 +131,7 @@ const Login = () => {
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
-                  placeholder="Password"
+                  aria-label="Password" placeholder="Password"
                   value={password}
                   onChange={(e) => setpassword(e.target.value)}
                   className="input input-bordered w-full bg-base-100 border-line text-base-content placeholder-muted pr-12"

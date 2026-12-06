@@ -72,7 +72,7 @@ const SmartMatches = () => {
       )}
 
       {/* ✅ Matches Grid */}
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="results-list grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {matches.map((user) => (
           <UserCard
             key={user._id}

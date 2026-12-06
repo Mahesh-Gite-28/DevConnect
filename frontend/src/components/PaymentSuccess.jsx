@@ -28,7 +28,7 @@ const PaymentSuccess = () => {
 
         {/* Info Box */}
         <div className="bg-base-300 rounded-lg p-3 mt-5 text-sm text-muted">
-          Your membership will be activated within a few seconds.  
+          Your membership will be activated within a few seconds.
           Please don’t refresh the page.
         </div>
 

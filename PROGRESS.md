@@ -7,4 +7,9 @@
 - [x] P5 Lists and profile
 - [x] P6 Project board
 - [x] P7 Chat surfaces
-- [ ] P8 Polish and verification
+- [x] P8 Polish verified · 20 route checks at 360px with local fixtures, six screenshots in /tmp/devconnect-obsidian-screens. Build passed, lint matched baseline.
+Guard differences are the Navbar scroll/search UI hooks, new BottomTabBar, and Error’s Home link import. Original effects, handlers, refs and disabled rules matched main.
+Cyan appears on the projects statistic and informational badges. Raw color grep also matches translate utilities and the required daisyUI neutral token declaration.
+Suggestions
+- Wait for user data on direct Memberships loads. Use membershipType when included in list responses for premium rings.
+- Encode special characters in Navbar search queries and expose Smart Matches fetch failures in a future logic change.

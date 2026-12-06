@@ -74,7 +74,7 @@ export default function MyBoard() {
     <section className="page-enter px-4 py-6 md:px-6 md:py-8">
       <div className="mx-auto max-w-6xl space-y-6">
         <header className="flex items-center justify-between gap-3">
-          <h1 className="tracking-tight">My board</h1>
+          <div><h1>My board</h1><p className="mt-1 text-muted">Track your posts and applications.</p></div>
           <Link to="/board" className="btn btn-ghost btn-sm">Browse board</Link>
         </header>
 

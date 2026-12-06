@@ -106,13 +106,14 @@ const EditProfile = ({ user }) => {
           <h2 className="text-2xl font-semibold text-base-content">
             Edit Profile
           </h2>
+          <p className="text-sm text-muted">Your changes appear in the live preview.</p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="label text-sm text-muted">
+              <label htmlFor="edit-first-name" className="label text-sm text-muted">
                 First Name
               </label>
-              <input
+              <input id="edit-first-name"
                 type="text"
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
@@ -121,10 +122,10 @@ const EditProfile = ({ user }) => {
             </div>
 
             <div>
-              <label className="label text-sm text-muted">
+              <label htmlFor="edit-last-name" className="label text-sm text-muted">
                 Last Name
               </label>
-              <input
+              <input id="edit-last-name"
                 type="text"
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
@@ -135,10 +136,10 @@ const EditProfile = ({ user }) => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="label text-sm text-muted">
+              <label htmlFor="edit-age" className="label text-sm text-muted">
                 Age
               </label>
-              <input
+              <input id="edit-age"
                 type="number"
                 min={12}
                 value={age}
@@ -148,10 +149,10 @@ const EditProfile = ({ user }) => {
             </div>
 
             <div>
-              <label className="label text-sm text-muted">
+              <label htmlFor="edit-gender" className="label text-sm text-muted">
                 Gender
               </label>
-              <select
+              <select id="edit-gender"
                 value={gender}
                 onChange={(e) => setGender(e.target.value)}
                 className="select select-bordered w-full"
@@ -165,10 +166,10 @@ const EditProfile = ({ user }) => {
           </div>
 
           <div>
-            <label className="label text-sm text-muted">
+            <label htmlFor="edit-profile-photo" className="label text-sm text-muted">
               Profile Photo
             </label>
-            <input
+            <input id="edit-profile-photo"
               type="file"
               accept="image/*"
               onChange={(e) =>
@@ -179,10 +180,10 @@ const EditProfile = ({ user }) => {
           </div>
 
           <div>
-            <label className="label text-sm text-muted">
+            <label htmlFor="edit-about" className="label text-sm text-muted">
               About
             </label>
-            <textarea
+            <textarea id="edit-about"
               rows="3"
               value={about}
               onChange={(e) => setAbout(e.target.value)}
@@ -191,12 +192,12 @@ const EditProfile = ({ user }) => {
           </div>
 
           <div>
-            <label className="label text-sm text-muted">
+            <label htmlFor="edit-skills" className="label text-sm text-muted">
               Skills
             </label>
 
             <div className="flex gap-2">
-              <input
+              <input id="edit-skills"
                 type="text"
                 value={skillInput}
                 onChange={(e) => setSkillInput(e.target.value)}

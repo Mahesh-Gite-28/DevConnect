@@ -94,8 +94,8 @@ export default function Board() {
   return (
     <section className="page-enter px-4 py-6 md:px-6 md:py-8">
       <div className="mx-auto max-w-6xl space-y-6">
-        <header className="flex items-center justify-between gap-3">
-          <h1 className="tracking-tight">Board</h1>
+        <header className="flex flex-wrap items-center justify-between gap-3">
+          <div><h1>Board</h1><p className="mt-1 text-muted">Find a project or invite collaborators.</p></div>
           <div className="flex gap-2">
             <Link to="/board/my" className="btn btn-outline btn-sm">My board</Link>
             <Link to="/board/new" className="btn btn-primary btn-sm">Create post</Link>

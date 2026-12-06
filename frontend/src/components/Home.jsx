@@ -110,7 +110,7 @@ const Home = () => {
             key={carouselIndex}
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: .22 }}
             className="text-lg text-base-content font-medium mb-6"
           >
             {carouselItems[carouselIndex]}
@@ -122,8 +122,8 @@ const Home = () => {
           </div>
           <div className="overflow-hidden whitespace-nowrap mb-10">
             <motion.div
-              className="inline-block"
-              animate={{ x: ["100%", "-100%"] }}
+              className="inline-block motion-reduce:transform-none!"
+              animate={{ x: ["0%", "-100%"] }}
               transition={{ repeat: Infinity, duration: 30, ease: "linear" }}
             >
               {tags.map((tag, idx) => (
@@ -141,10 +141,10 @@ const Home = () => {
 
       {/* Features Section */}
       <motion.section id="features"
-        className="py-10 px-4 md:px-6"
+        className="scroll-mt-14 py-10 px-4 md:px-6"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 0.5 }}
+        transition={{ duration: .22 }}
       >
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl font-bold text-center text-base-content mb-12">

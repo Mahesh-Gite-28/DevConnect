@@ -54,9 +54,10 @@ const Request = () => {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 md:px-6 md:py-8">
-      <h1 className="text-2xl font-bold mb-4">
+      <h1 className="mb-1">
         Connection Requests
       </h1>
+      <p className="mb-6 text-muted">Review developers who want to connect.</p>
 
       <div className="flex flex-col gap-4 ">
 
@@ -98,7 +99,7 @@ const Request = () => {
               )}
 
               {user.about && (
-                <p className="text-sm mt-2 text-muted">
+                <p className="line-clamp-1 text-sm mt-2 text-muted">
                   {user.about}
                 </p>
               )}

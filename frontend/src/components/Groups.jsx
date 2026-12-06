@@ -22,7 +22,7 @@ export default function Groups() {
     <section className="min-h-screen bg-base-200 px-4 pb-8 pt-6 md:pt-8">
       <div className="mx-auto max-w-6xl space-y-4">
         <header className="flex items-center justify-between gap-3">
-          <h1 className="text-2xl font-bold">Groups</h1>
+          <div><h1>Groups</h1><p className="mt-1 text-muted">Conversations with your teams.</p></div>
           <Link to="/groups/new" className="btn btn-primary btn-sm">Create group</Link>
         </header>
         {error ? <p role="alert" className="text-error">{error}</p> : groups === null ? (

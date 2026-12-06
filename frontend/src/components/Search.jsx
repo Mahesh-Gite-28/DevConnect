@@ -62,9 +62,10 @@ const SearchResults = ({ query }) => {
 
   return (
     <div className="page-enter mx-auto max-w-6xl px-4 py-6 md:px-6 md:py-8">
-      <h2 className="text-2xl font-bold mb-6">
+      <h2 className="mb-1 break-words">
         Search Results for "{query}"
       </h2>
+      <p className="mb-6 text-muted">Discover developers by name.</p>
 
       {loading && page === 1 && <div role="status" aria-label="Loading profiles" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">{[0, 1, 2].map(i => <div key={i} className="skeleton h-[480px] rounded-[14px]" />)}</div>}
 
@@ -74,7 +75,7 @@ const SearchResults = ({ query }) => {
         <div className="empty-state dot-grid"><UserSearch /><h2>No users found</h2><p className="text-muted">Try another name.</p></div>
       )}
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="results-list grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {results.map((user) => (
           <UserCard
             key={user._id}

@@ -29,7 +29,7 @@ const PaymentFailed = () => {
 
         {/* Info Box */}
         <div className="bg-base-300 rounded-lg p-3 mt-5 text-sm text-muted">
-          This can happen due to network issues, bank decline,  
+          This can happen due to network issues, bank decline,
           or if you cancelled the payment.
         </div>
 

@@ -44,9 +44,9 @@ const UserCard = ({ data, onAction }) => {
 
   // 🔥 Dynamic match color
   const getMatchColor = (score) => {
-    if (score >= 70) return "bg-base-100 text-success";
-    if (score >= 40) return "bg-base-100 text-warning";
-    return "bg-base-100 text-error";
+    if (score >= 70) return "bg-[#112c24] text-success";
+    if (score >= 40) return "bg-[#302819] text-warning";
+    return "bg-[#321e25] text-error";
   };
 
   return (
@@ -74,7 +74,7 @@ const UserCard = ({ data, onAction }) => {
         <figure className="relative aspect-4/5 max-h-[360px]">
           <img
             src={photoUrl}
-            alt="photo"
+            alt={`${firstName} ${lastName}`}
             className="w-full h-full object-cover"
           />
 
@@ -96,8 +96,6 @@ const UserCard = ({ data, onAction }) => {
 
         {/* 📝 Body */}
         <div className="card-body gap-3 p-5">
-
-
           {gender && (
             <p className="text-sm capitalize text-muted">{gender}</p>
           )}
@@ -135,10 +133,8 @@ const UserCard = ({ data, onAction }) => {
             )}
 
             {relationship === "connected" && (
-              <Link to={`/chat/${_id}`}>
-                <button className="btn btn-primary btn-sm">
-                  Message
-                </button>
+              <Link to={`/chat/${_id}`} className="btn btn-primary">
+                Message
               </Link>
             )}
 
