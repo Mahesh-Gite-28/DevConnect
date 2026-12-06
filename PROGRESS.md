@@ -1,6 +1,6 @@
 # DevConnect UI upgrade
 - [x] P0 Setup · base main, guard in /tmp/ui-guard.sh, 100 axios/BASE_URL lines. Build passed, lint baseline 8 errors and 5 warnings.
-- [ ] P1 Design tokens
+- [x] P1 Design tokens
 - [ ] P2 Navigation and shell
 - [ ] P3 Auth and static pages
 - [ ] P4 Discovery card and feed
