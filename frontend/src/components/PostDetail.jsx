@@ -163,22 +163,22 @@ export default function PostDetail() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-base-200 px-4 pb-8 pt-24">
+      <section className="page-enter px-4 py-6 md:px-6 md:py-8">
         <div role="status" aria-label="Loading post" className="py-8 text-center">
-          <span className="loading loading-spinner loading-lg" />
+          <span className="skeleton block h-32 w-full" />
         </div>
-      </main>
+      </section>
     );
   }
 
   if (error || !post) {
     return (
-      <main className="min-h-screen bg-base-200 px-4 pb-8 pt-24">
+      <section className="page-enter px-4 py-6 md:px-6 md:py-8">
         <div className="card mx-auto max-w-3xl bg-base-100 p-6 text-center shadow-md">
           <p role="alert" className="text-error">{error || "Post not found"}</p>
           <button type="button" className="btn btn-primary btn-sm mx-auto mt-4" onClick={refresh}>Retry</button>
         </div>
-      </main>
+      </section>
     );
   }
 
@@ -186,25 +186,25 @@ export default function PostDetail() {
   const canApply = post.status === "open" && !post.isExpired && applied === null;
 
   return (
-    <main className="min-h-screen bg-base-200 px-4 pb-8 pt-24">
-      <div className="mx-auto max-w-3xl space-y-4">
-        <Link to="/board" className="link text-sm">← Back to board</Link>
+    <section className="page-enter px-4 py-6 md:px-6 md:py-8">
+      <div className="mx-auto grid max-w-6xl items-start gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <Link to="/board" className="link text-sm lg:col-span-2">← Back to board</Link>
 
-        <article className="card gap-3 bg-base-100 p-6 shadow-md">
+        <article className="card panel min-w-0 gap-3 p-5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="badge badge-outline">{typeLabel(post.type)}</span>
-            <span className="text-sm text-base-content/70">{expiryText(post.expiresAt)}</span>
+            <span className="skill-chip">{typeLabel(post.type)}</span>
+            <span className="text-sm text-muted">{expiryText(post.expiresAt)}</span>
           </div>
-          <h1 className="min-w-0 break-words text-2xl font-bold">{post.title}</h1>
-          <p className="whitespace-pre-wrap">{post.description}</p>
+          <h1 className="min-w-0 break-words tracking-tight">{post.title}</h1>
+          <p className="whitespace-pre-wrap break-words">{post.description}</p>
           {post.skills?.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {post.skills.map(skill => (
-                <span key={skill} className="badge badge-outline badge-sm">{skill}</span>
+                <span key={skill} className="skill-chip">{skill}</span>
               ))}
             </div>
           )}
-          <div className="flex flex-wrap items-center gap-2 text-sm text-base-content/70">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
             <img src={post.author?.photoUrl} alt="" className="h-8 w-8 rounded-full object-cover" />
             {post.author?.firstName} {post.author?.lastName}
           </div>
@@ -222,7 +222,7 @@ export default function PostDetail() {
         </article>
 
         {!post.isMine && (
-          <section className="card gap-3 bg-base-100 p-6 shadow-md">
+          <section className="card panel min-w-0 gap-3 p-5">
             <h2 className="text-lg font-semibold">Your application</h2>
             {canApply ? (
               <form onSubmit={apply} className="flex flex-col gap-3">
@@ -230,7 +230,7 @@ export default function PostDetail() {
                   Message (optional)
                   <textarea className="textarea w-full" rows={3} maxLength={APPLY_MAX} value={message}
                     onChange={event => setMessage(event.target.value)} disabled={applying} />
-                  <span className="text-right text-xs text-base-content/70">{message.length}/{APPLY_MAX}</span>
+                  <span className="text-right text-xs text-muted">{message.length}/{APPLY_MAX}</span>
                 </label>
                 <button type="submit" className="btn btn-primary self-end" disabled={applying}>
                   {applying ? "Applying…" : "Apply"}
@@ -249,25 +249,25 @@ export default function PostDetail() {
                 {post.groupId ? (
                   <Link to={`/groups/${post.groupId}`} className="btn btn-primary btn-sm">Open group chat</Link>
                 ) : (
-                  <p className="text-sm text-base-content/70">You were accepted, but the group chat is not available (you may have left it)</p>
+                  <p className="text-sm text-muted">You were accepted, but the group chat is not available (you may have left it)</p>
                 )}
               </div>
             ) : applied === "rejected" ? (
               <span className="badge badge-error">Not selected</span>
             ) : (
-              <p className="text-sm text-base-content/70">This post is no longer accepting applications.</p>
+              <p className="text-sm text-muted">This post is no longer accepting applications.</p>
             )}
           </section>
         )}
 
         {post.isMine && (
           <>
-            <section className="card gap-3 bg-base-100 p-6 shadow-md">
+            <section className="card panel min-w-0 gap-3 p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-lg font-semibold">Applicants</h2>
                 <div className="flex flex-wrap gap-2 text-sm">
                   <span className="badge badge-warning badge-outline">{post.pendingCount} pending</span>
-                  <span className="badge badge-outline">{post.acceptedCount} / {post.spots} filled</span>
+                  <span className="skill-chip">{post.acceptedCount} / {post.spots} filled</span>
                 </div>
               </div>
 
@@ -275,11 +275,11 @@ export default function PostDetail() {
                 <Link to={`/groups/${post.groupId}`} className="btn btn-primary btn-sm self-start">Open group chat</Link>
               )}
 
-              <div role="tablist" className="tabs tabs-boxed">
+              <div role="tablist" className="tabs w-fit max-w-full gap-1 rounded-lg bg-base-300 p-1">
                 {TABS.map(option => (
                   <button key={option.value} type="button" role="tab"
                     aria-selected={tab === option.value}
-                    className={`tab ${tab === option.value ? "tab-active" : ""}`}
+                    className={`tab ${tab === option.value ? "rounded-lg border border-primary text-accent" : ""}`}
                     onClick={() => setTab(option.value)}>
                     {option.label}
                   </button>
@@ -296,14 +296,14 @@ export default function PostDetail() {
                   <span className="loading loading-spinner" />
                 </div>
               ) : applications.length === 0 ? (
-                <p className="py-4 text-center text-base-content/70">No applications</p>
+                <p className="py-4 text-center text-muted">No applications</p>
               ) : (
                 <ul className="space-y-3">
                   {applications.map(application => {
                     const badge = applicationStatusBadge(application.status);
                     const applicant = application.applicant;
                     return (
-                      <li key={application._id} className="rounded-box border border-base-300 p-4">
+                      <li key={application._id} className="rounded-box border border-line p-4">
                         <div className="flex items-start gap-3">
                           <img src={applicant?.photoUrl} alt="" className="h-10 w-10 rounded-full object-cover" />
                           <div className="min-w-0 flex-1">
@@ -312,7 +312,7 @@ export default function PostDetail() {
                               <span className={badge.className}>{badge.label}</span>
                             </div>
                             {(applicant?.age || applicant?.gender) && (
-                              <p className="text-sm text-base-content/70">
+                              <p className="text-sm text-muted">
                                 {[applicant?.age, applicant?.gender].filter(Boolean).join(" · ")}
                               </p>
                             )}
@@ -320,24 +320,24 @@ export default function PostDetail() {
                             {applicant?.skills?.length > 0 && (
                               <div className="mt-2 flex flex-wrap gap-2">
                                 {applicant.skills.map(skill => (
-                                  <span key={skill} className="badge badge-outline badge-sm">{skill}</span>
+                                  <span key={skill} className="skill-chip">{skill}</span>
                                 ))}
                               </div>
                             )}
                             {application.message && <p className="mt-2 text-sm">{application.message}</p>}
-                            <p className="mt-2 text-xs text-base-content/60">
+                            <p className="mt-2 text-xs text-muted">
                               Applied {new Date(application.createdAt).toLocaleDateString()}
                             </p>
                             {application.status === "pending" && (
                               <div className="mt-3 flex gap-2">
-                                <button type="button" className="btn btn-success btn-sm"
+                                <button type="button" className="btn btn-primary btn-sm"
                                   disabled={Boolean(pendingAction)}
                                   onClick={() => processApplication(application._id, "accept")}>
                                   {pendingAction?.id === application._id && pendingAction?.action === "accept"
                                     ? <span className="loading loading-spinner loading-xs" />
                                     : "Accept"}
                                 </button>
-                                <button type="button" className="btn btn-error btn-sm"
+                                <button type="button" className="btn btn-outline btn-error btn-sm"
                                   disabled={Boolean(pendingAction)}
                                   onClick={() => processApplication(application._id, "reject")}>
                                   {pendingAction?.id === application._id && pendingAction?.action === "reject"
@@ -355,7 +355,7 @@ export default function PostDetail() {
               )}
             </section>
 
-            <section className="card gap-3 bg-base-100 p-6 shadow-md">
+            <section className="card panel min-w-0 gap-3 p-5 lg:col-start-2">
               <h2 className="text-lg font-semibold">Manage post</h2>
               <div className="flex flex-wrap gap-3">
                 {post.status === "open" && (
@@ -364,7 +364,7 @@ export default function PostDetail() {
                     Close post
                   </button>
                 )}
-                <button type="button" className="btn btn-error" disabled={postAction}
+                <button type="button" className="btn btn-outline btn-error" disabled={postAction}
                   onClick={() => deleteDialog.current?.showModal()}>
                   Delete post
                 </button>
@@ -377,7 +377,7 @@ export default function PostDetail() {
                 <p className="mt-2">This cannot be reopened. The group chat (if any) stays available.</p>
                 <div className="modal-action">
                   <button type="button" className="btn" disabled={postAction} onClick={() => closeDialog.current?.close()}>Cancel</button>
-                  <button type="button" className="btn btn-error" disabled={postAction} onClick={closePost}>
+                  <button type="button" className="btn btn-outline btn-error" disabled={postAction} onClick={closePost}>
                     {postAction ? "Closing…" : "Close post"}
                   </button>
                 </div>
@@ -393,7 +393,7 @@ export default function PostDetail() {
                 <p className="mt-2">All applications will be deleted. The group chat is NOT deleted and stays available to its members.</p>
                 <div className="modal-action">
                   <button type="button" className="btn" disabled={postAction} onClick={() => deleteDialog.current?.close()}>Cancel</button>
-                  <button type="button" className="btn btn-error" disabled={postAction} onClick={deletePost}>
+                  <button type="button" className="btn btn-outline btn-error" disabled={postAction} onClick={deletePost}>
                     {postAction ? "Deleting…" : "Delete post"}
                   </button>
                 </div>
@@ -405,6 +405,6 @@ export default function PostDetail() {
           </>
         )}
       </div>
-    </main>
+    </section>
   );
 }

@@ -69,9 +69,9 @@ export default function CreatePost() {
   }
 
   return (
-    <main className="min-h-screen bg-base-200 px-4 pb-8 pt-24">
-      <form onSubmit={submit} className="card mx-auto max-w-3xl gap-5 bg-base-100 p-6 shadow-md">
-        <h1 className="text-2xl font-bold">Create post</h1>
+    <section className="page-enter px-4 py-6 md:px-6 md:py-8">
+      <form onSubmit={submit} className="card panel mx-auto max-w-2xl gap-5 p-6">
+        <h1 className="tracking-tight">Create post</h1>
 
         <label className="flex flex-col gap-2">
           Type
@@ -93,7 +93,7 @@ export default function CreatePost() {
           Description
           <textarea className="textarea w-full" value={description} maxLength={DESCRIPTION_MAX} rows={5}
             onChange={event => setDescription(event.target.value)} disabled={submitting} required />
-          <span className="text-right text-xs text-base-content/70">{description.length}/{DESCRIPTION_MAX}</span>
+          <span className="text-right text-xs text-muted">{description.length}/{DESCRIPTION_MAX}</span>
           {errors.description && <span className="text-sm text-error">{errors.description}</span>}
         </label>
 
@@ -106,7 +106,7 @@ export default function CreatePost() {
           {skills.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {skills.map(skill => (
-                <span key={skill} className="badge badge-outline badge-sm">{skill}</span>
+                <span key={skill} className="skill-chip">{skill}</span>
               ))}
             </div>
           )}
@@ -131,7 +131,7 @@ export default function CreatePost() {
           </label>
         </div>
 
-        <div className="flex justify-end gap-3">
+        <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] flex justify-end gap-3 border-t border-line bg-base-100 py-3 md:static">
           <button type="button" className="btn btn-ghost" disabled={submitting} onClick={cancel}>
             Cancel
           </button>
@@ -140,6 +140,6 @@ export default function CreatePost() {
           </button>
         </div>
       </form>
-    </main>
+    </section>
   );
 }

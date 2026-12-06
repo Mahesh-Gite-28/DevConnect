@@ -1,3 +1,4 @@
+import { ClipboardList } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
@@ -91,21 +92,21 @@ export default function Board() {
   const hasResults = posts.length > 0;
 
   return (
-    <main className="min-h-screen bg-base-200 px-4 pb-8 pt-24">
-      <div className="mx-auto max-w-3xl space-y-4">
+    <section className="page-enter px-4 py-6 md:px-6 md:py-8">
+      <div className="mx-auto max-w-6xl space-y-6">
         <header className="flex items-center justify-between gap-3">
-          <h1 className="text-2xl font-bold">Board</h1>
+          <h1 className="tracking-tight">Board</h1>
           <div className="flex gap-2">
             <Link to="/board/my" className="btn btn-outline btn-sm">My board</Link>
             <Link to="/board/new" className="btn btn-primary btn-sm">Create post</Link>
           </div>
         </header>
 
-        <section className="card space-y-4 bg-base-100 p-4 shadow-md">
-          <div className="flex flex-wrap gap-2">
+        <section className="card panel gap-4 p-4">
+          <div className="flex flex-wrap gap-1 rounded-lg bg-base-300 p-1">
             <button
               type="button"
-              className={`btn btn-sm ${type === "" ? "btn-primary" : "btn-outline"}`}
+              className={`btn btn-sm ${type === "" ? "border-primary text-accent" : "btn-ghost"}`}
               onClick={() => selectType("")}
             >
               All
@@ -114,7 +115,7 @@ export default function Board() {
               <button
                 key={option.value}
                 type="button"
-                className={`btn btn-sm ${type === option.value ? "btn-primary" : "btn-outline"}`}
+                className={`btn btn-sm ${type === option.value ? "border-primary text-accent" : "btn-ghost"}`}
                 onClick={() => selectType(option.value)}
               >
                 {option.label}
@@ -147,35 +148,35 @@ export default function Board() {
 
         {initialLoading ? (
           <div role="status" aria-label="Loading posts" className="py-8 text-center">
-            <span className="loading loading-spinner loading-lg" />
+            <span className="skeleton mb-4 block h-32 w-full" /><span className="skeleton block h-32 w-full" />
           </div>
         ) : error && !hasResults ? (
-          <div role="alert" className="card bg-base-100 p-6 text-center shadow-md">
+          <div role="alert" className="card panel p-6 text-center">
             <p className="text-error">{error}</p>
             <button type="button" className="btn btn-primary btn-sm mx-auto mt-4" onClick={retry}>Retry</button>
           </div>
         ) : !hasResults ? (
-          <p className="py-8 text-center text-base-content/70">No posts found</p>
+          <div className="empty-state dot-grid"><ClipboardList /><h2>No posts found</h2><p className="text-muted">Try a different skill or post type.</p></div>
         ) : (
           <div className="space-y-4">
             {posts.map(post => (
-                <Link key={post._id} to={`/board/${post._id}`} className="card block bg-base-100 p-4 shadow-md hover:shadow-lg">
+                <Link key={post._id} to={`/board/${post._id}`} className="panel block p-5 transition-transform hover:-translate-y-px hover:border-[#3A3A45]">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="badge badge-outline">{typeLabel(post.type)}</span>
+                    <span className="skill-chip">{typeLabel(post.type)}</span>
                     {post.myApplicationStatus && (
                       <span className="badge badge-info">Applied</span>
                     )}
                   </div>
                   <h2 className="mt-2 min-w-0 break-words text-lg font-semibold">{post.title}</h2>
-                  <p className="mt-1 text-sm text-base-content/70">{post.description}</p>
+                  <p className="mt-1 text-sm text-muted">{post.description}</p>
                   {post.skills?.length > 0 && (
                     <div className="mt-2 flex flex-wrap gap-2">
                       {post.skills.map(skill => (
-                        <span key={skill} className="badge badge-outline badge-sm">{skill}</span>
+                        <span key={skill} className="skill-chip">{skill}</span>
                       ))}
                     </div>
                   )}
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-base-content/70">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-muted">
                     <span className="flex items-center gap-2">
                       <img src={post.author?.photoUrl} alt="" className="h-8 w-8 rounded-full object-cover" />
                       {post.author?.firstName} {post.author?.lastName}
@@ -203,6 +204,6 @@ export default function Board() {
           </div>
         )}
       </div>
-    </main>
+    </section>
   );
 }

@@ -5,6 +5,6 @@
 - [x] P3 Auth and static pages
 - [x] P4 Discovery card and feed
 - [x] P5 Lists and profile
-- [ ] P6 Project board
+- [x] P6 Project board
 - [ ] P7 Chat surfaces
 - [ ] P8 Polish and verification

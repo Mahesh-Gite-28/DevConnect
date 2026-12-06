@@ -14,14 +14,14 @@ function errorText(err, fallback) {
 function Loading() {
   return (
     <div role="status" aria-label="Loading" className="py-8 text-center">
-      <span className="loading loading-spinner loading-lg" />
+      <span className="skeleton block h-32 w-full" />
     </div>
   );
 }
 
 function ErrorState({ message, onRetry }) {
   return (
-    <div role="alert" className="card bg-base-100 p-6 text-center shadow-md">
+    <div role="alert" className="card panel p-6 text-center">
       <p className="text-error">{message}</p>
       <button type="button" className="btn btn-primary btn-sm mx-auto mt-4" onClick={onRetry}>Retry</button>
     </div>
@@ -71,21 +71,21 @@ export default function MyBoard() {
   }
 
   return (
-    <main className="min-h-screen bg-base-200 px-4 pb-8 pt-24">
-      <div className="mx-auto max-w-3xl space-y-4">
+    <section className="page-enter px-4 py-6 md:px-6 md:py-8">
+      <div className="mx-auto max-w-6xl space-y-6">
         <header className="flex items-center justify-between gap-3">
-          <h1 className="text-2xl font-bold">My board</h1>
+          <h1 className="tracking-tight">My board</h1>
           <Link to="/board" className="btn btn-ghost btn-sm">Browse board</Link>
         </header>
 
-        <div role="tablist" className="tabs tabs-boxed">
+        <div role="tablist" className="tabs w-fit max-w-full gap-1 rounded-lg bg-base-300 p-1">
           <button type="button" role="tab" aria-selected={tab === "posts"}
-            className={`tab ${tab === "posts" ? "tab-active" : ""}`}
+            className={`tab ${tab === "posts" ? "rounded-lg border border-primary text-accent" : ""}`}
             onClick={() => selectTab("posts")}>
             My posts
           </button>
           <button type="button" role="tab" aria-selected={tab === "applications"}
-            className={`tab ${tab === "applications" ? "tab-active" : ""}`}
+            className={`tab ${tab === "applications" ? "rounded-lg border border-primary text-accent" : ""}`}
             onClick={() => selectTab("applications")}>
             My applications
           </button>
@@ -97,8 +97,8 @@ export default function MyBoard() {
           ) : posts === null ? (
             <Loading />
           ) : posts.length === 0 ? (
-            <div className="card bg-base-100 p-8 text-center shadow-md">
-              <p className="text-base-content/70">You have not created any posts yet</p>
+            <div className="card panel dot-grid empty-state">
+              <p className="text-muted">You have not created any posts yet</p>
               <Link to="/board/new" className="btn btn-primary btn-sm mx-auto mt-4">Create your first post</Link>
             </div>
           ) : (
@@ -106,9 +106,9 @@ export default function MyBoard() {
               {posts.map(post => {
                 const badge = postStatusBadge(post);
                 return (
-                  <article key={post._id} className="card gap-2 bg-base-100 p-4 shadow-md">
+                  <article key={post._id} className="card panel gap-3 p-5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="badge badge-outline">{typeLabel(post.type)}</span>
+                      <span className="skill-chip">{typeLabel(post.type)}</span>
                       <span className={badge.className}>{badge.label}</span>
                       {post.pendingCount > 0 && (
                         <span className="badge badge-warning badge-outline">{post.pendingCount} pending</span>
@@ -117,7 +117,7 @@ export default function MyBoard() {
                     <Link to={`/board/${post._id}`} className="min-w-0 break-words text-lg font-semibold link-hover">
                       {post.title}
                     </Link>
-                    <div className="flex flex-wrap gap-4 text-sm text-base-content/70">
+                    <div className="flex flex-wrap gap-4 text-sm text-muted">
                       <span>{post.acceptedCount} / {post.spots} filled</span>
                       <span>{expiryText(post.expiresAt)}</span>
                     </div>
@@ -137,8 +137,8 @@ export default function MyBoard() {
         ) : applications === null ? (
           <Loading />
         ) : applications.length === 0 ? (
-          <div className="card bg-base-100 p-8 text-center shadow-md">
-            <p className="text-base-content/70">You have not applied to any posts yet</p>
+          <div className="card panel dot-grid empty-state">
+            <p className="text-muted">You have not applied to any posts yet</p>
             <Link to="/board" className="btn btn-primary btn-sm mx-auto mt-4">Browse the board</Link>
           </div>
         ) : (
@@ -147,9 +147,9 @@ export default function MyBoard() {
               const badge = applicationStatusBadge(application.status);
               const post = application.post;
               return (
-                <article key={application._id} className="card gap-2 bg-base-100 p-4 shadow-md">
+                <article key={application._id} className="card panel gap-3 p-5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="badge badge-outline">{typeLabel(post.type)}</span>
+                    <span className="skill-chip">{typeLabel(post.type)}</span>
                     <span className={badge.className}>{badge.label}</span>
                     {post.status === "closed" && <span className="badge badge-neutral badge-outline">Post closed</span>}
                     {post.isExpired && <span className="badge badge-error badge-outline">Post expired</span>}
@@ -158,7 +158,7 @@ export default function MyBoard() {
                     {post.title}
                   </Link>
                   {application.message && <p className="text-sm">{application.message}</p>}
-                  <p className="text-xs text-base-content/60">
+                  <p className="text-xs text-muted">
                     Applied {new Date(application.createdAt).toLocaleDateString()}
                   </p>
                   <div className="mt-1 flex flex-wrap gap-2">
@@ -173,6 +173,6 @@ export default function MyBoard() {
           </div>
         )}
       </div>
-    </main>
+    </section>
   );
 }
