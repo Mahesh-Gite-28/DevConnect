@@ -3,7 +3,7 @@
 - [x] P1 Design tokens
 - [x] P2 Navigation and shell
 - [x] P3 Auth and static pages
-- [ ] P4 Discovery card and feed
+- [x] P4 Discovery card and feed
 - [ ] P5 Lists and profile
 - [ ] P6 Project board
 - [ ] P7 Chat surfaces
