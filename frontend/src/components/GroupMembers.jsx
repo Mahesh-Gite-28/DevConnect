@@ -130,23 +130,23 @@ export default function GroupMembers({ group, userId, onGroup, leaving, deleted,
           setConfirmDelete(false);
         }
       }}>
-      <div className="modal-box bg-neutral-900 text-white">
+      <div className="modal-box bg-base-100 text-base-content">
         {confirmLeave ? (
           <>
             <h2 id="members-title" className="text-lg font-semibold">Leave {group.name}?</h2>
-            <p className="mt-2 text-neutral-300">You’ll lose access to this group and its messages.</p>
+            <p className="mt-2 text-muted">You’ll lose access to this group and its messages.</p>
             <div className="modal-action">
               <button type="button" className="btn" disabled={busy} onClick={() => setConfirmLeave(false)}>Cancel</button>
-              <button type="button" className="btn btn-error" disabled={busy} onClick={leave}>Leave group</button>
+              <button type="button" className="btn btn-outline btn-error" disabled={busy} onClick={leave}>Leave group</button>
             </div>
           </>
         ) : confirmDelete ? (
           <>
             <h2 id="members-title" className="text-lg font-semibold">Delete {group.name}?</h2>
-            <p className="mt-2 text-neutral-300">This permanently deletes the group and all its messages for every member. This cannot be undone.</p>
+            <p className="mt-2 text-muted">This permanently deletes the group and all its messages for every member. This cannot be undone.</p>
             <div className="modal-action">
               <button type="button" className="btn" disabled={busy} onClick={() => setConfirmDelete(false)}>Cancel</button>
-              <button type="button" className="btn btn-error" disabled={busy} onClick={removeGroup}>
+              <button type="button" className="btn btn-outline btn-error" disabled={busy} onClick={removeGroup}>
                 {busy ? "Deleting…" : "Delete group"}
               </button>
             </div>
@@ -157,13 +157,13 @@ export default function GroupMembers({ group, userId, onGroup, leaving, deleted,
               <h2 id="members-title" className="text-xl font-semibold">Members · {group.members.length}</h2>
               <button type="button" className="btn btn-sm" disabled={busy} onClick={onClose}>Close</button>
             </div>
-            <p className="mb-3 text-sm text-neutral-400">Max 20 members</p>
+            <p className="mb-3 text-sm text-muted">Max 20 members</p>
             <ul className="space-y-2">
               {group.members.map(member => (
                 <li key={member._id} className="flex items-center gap-2">
                   <img src={member.photoUrl} alt="" className="h-8 w-8 rounded-full object-cover" />
                   <span className="min-w-0 flex-1 break-words">{member.firstName} {member.lastName}</span>
-                  {member.role === "admin" && <span className="badge">Admin</span>}
+                  {member.role === "admin" && <span className="skill-chip">Admin</span>}
                   {admin && member._id !== userId && (member.role !== "admin" || group.createdBy === userId) && (
                     <button type="button" className="btn btn-sm" disabled={busy}
                       onClick={() => change(() => axios.delete(`${endpoint}/members/${member._id}`, credentials), "Member removed")}>
@@ -174,14 +174,14 @@ export default function GroupMembers({ group, userId, onGroup, leaving, deleted,
               ))}
             </ul>
             {admin && (
-              <fieldset disabled={busy} className="mt-5 space-y-4 border-t border-neutral-700 pt-4">
+              <fieldset disabled={busy} className="mt-5 space-y-4 border-t border-line pt-4">
                 <form onSubmit={event => {
                   event.preventDefault();
                   change(() => axios.patch(endpoint, { name: name.trim() }, credentials), "Group renamed");
                 }}>
                   <label htmlFor="group-name" className="font-semibold">Group name</label>
                   <div className="mt-1 flex gap-2">
-                    <input id="group-name" className="input min-w-0 flex-1 bg-neutral-800" maxLength={50}
+                    <input id="group-name" className="input min-w-0 flex-1 bg-base-300" maxLength={50}
                       value={name} onChange={event => setName(event.target.value)} />
                     <button className="btn" disabled={!name.trim() || name.trim() === group.name}>Rename</button>
                   </div>
@@ -207,16 +207,16 @@ export default function GroupMembers({ group, userId, onGroup, leaving, deleted,
               </fieldset>
             )}
             {admin && (
-              <div className="mt-5 border-t border-neutral-700 pt-4">
+              <div className="mt-5 border-t border-line pt-4">
                 <h3 className="font-semibold text-error">Delete group</h3>
-                <p className="mt-1 text-sm text-neutral-400">Permanently delete this group and all its messages for every member.</p>
-                <button type="button" className="btn btn-error btn-sm mt-2" disabled={busy} onClick={() => setConfirmDelete(true)}>
+                <p className="mt-1 text-sm text-muted">Permanently delete this group and all its messages for every member.</p>
+                <button type="button" className="btn btn-outline btn-error btn-sm mt-2" disabled={busy} onClick={() => setConfirmDelete(true)}>
                   Delete group
                 </button>
               </div>
             )}
             <div className="modal-action">
-              <button type="button" className="btn btn-error" disabled={busy} onClick={() => setConfirmLeave(true)}>Leave group</button>
+              <button type="button" className="btn btn-outline btn-error" disabled={busy} onClick={() => setConfirmLeave(true)}>Leave group</button>
             </div>
           </>
         )}

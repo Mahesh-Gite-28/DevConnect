@@ -6,5 +6,5 @@
 - [x] P4 Discovery card and feed
 - [x] P5 Lists and profile
 - [x] P6 Project board
-- [ ] P7 Chat surfaces
+- [x] P7 Chat surfaces
 - [ ] P8 Polish and verification

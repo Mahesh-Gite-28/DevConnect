@@ -1,3 +1,4 @@
+import { SendHorizontal } from "lucide-react";
 import { useEffect, useState, useRef } from "react";
 import { useParams, Navigate } from "react-router-dom";
 import { createSocketConnection } from "../utils/socket";
@@ -163,12 +164,12 @@ const Chat = () => {
   }
 
   return (
-    <div className="h-[calc(100vh-80px)] mt-20 bg-gradient-to-br from-black via-neutral-900 to-black text-white flex justify-center overflow-hidden">
+    <div className="h-[calc(100dvh-3.5rem)] bg-base-200 flex justify-center overflow-hidden">
 
-      <div className="w-full max-w-2xl bg-neutral-900 rounded-2xl shadow-2xl flex flex-col h-full overflow-hidden">
+      <div className="w-full max-w-2xl min-h-0 bg-base-100 border-x border-line flex flex-col h-full overflow-hidden">
 
         {/* Header */}
-        <div className="p-4 border-b border-neutral-700 flex items-center justify-between flex-shrink-0">
+        <div className="p-4 border-b border-line flex items-center justify-between flex-shrink-0">
           <div className="flex items-center gap-3">
             {targetUser && (
               <img
@@ -186,8 +187,8 @@ const Chat = () => {
               </h2>
 
               <span
-                className={`text-xs ${
-                  isOnline ? "text-green-400" : "text-red-400"
+                className={`inline-flex items-center gap-1.5 text-xs before:size-2 before:rounded-full before:bg-current ${
+                  isOnline ? "text-success" : "text-muted"
                 }`}
               >
                 {isOnline ? "Online" : "Offline"}
@@ -199,7 +200,7 @@ const Chat = () => {
         {/* Messages */}
         <div
           ref={messageContainerRef}
-          className="flex-1 overflow-y-auto p-4 space-y-4"
+          className="flex-1 min-h-0 overflow-y-auto p-4 space-y-4"
         >
           {messages.map((msg, index) => {
             const isOwn =
@@ -215,13 +216,13 @@ const Chat = () => {
                 <div
                   className={`px-4 py-2 rounded-2xl max-w-xs break-words ${
                     isOwn
-                      ? "bg-blue-600 rounded-br-none"
-                      : "bg-neutral-700 rounded-bl-none"
+                      ? "bg-primary text-primary-content rounded-br-[4px]"
+                      : "bg-base-300 text-base-content border border-line rounded-bl-[4px]"
                   }`}
                 >
                   <p>{msg.message}</p>
 
-                  <div className="text-xs text-neutral-300 mt-1 text-right">
+                  <div className="font-mono text-[11px] mt-1 text-right">
                     {msg.time?.toLocaleTimeString([], {
                       hour: "2-digit",
                       minute: "2-digit",
@@ -234,24 +235,25 @@ const Chat = () => {
         </div>
 
         {/* Input */}
-        <div className="p-4 border-t border-neutral-700 flex gap-3 flex-shrink-0">
+        <div className="p-4 border-t border-line flex gap-3 flex-shrink-0">
           <input
             value={newMsg}
             onChange={(e) => setNewMsg(e.target.value)}
             onKeyDown={handleKeyPress}
-            className="flex-1 p-3 rounded-full bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Type your message..."
+            className="input min-w-0 flex-1 rounded-xl"
+            aria-label="Message" placeholder="Type your message..."
           />
           <button
             onClick={sendMessage}
             disabled={!newMsg.trim()}
-            className={`px-6 rounded-full transition ${
+            aria-label="Send message"
+            className={`btn btn-circle transition ${
               newMsg.trim()
-                ? "bg-blue-600 hover:bg-blue-700"
-                : "bg-gray-600 cursor-not-allowed"
+                ? "btn-primary"
+                : "bg-base-300 cursor-not-allowed"
             }`}
           >
-            Send
+            <SendHorizontal size={18} />
           </button>
         </div>
       </div>

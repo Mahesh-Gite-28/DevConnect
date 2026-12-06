@@ -1,3 +1,4 @@
+import { SendHorizontal } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
@@ -176,14 +177,14 @@ function GroupConversation({ groupId }) {
   }
 
   return (
-    <main className="mt-20 flex h-[calc(100dvh-80px)] justify-center bg-gradient-to-br from-black via-neutral-900 to-black text-white">
-      <section className="flex h-full w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-neutral-900 shadow-2xl">
-        <header className="border-b border-neutral-700">
+    <div className="flex h-[calc(100dvh-3.5rem)] justify-center overflow-hidden bg-base-200">
+      <section className="flex h-full w-full max-w-2xl flex-col min-h-0 overflow-hidden border-x border-line bg-base-100">
+        <header className="border-b border-line">
           <button type="button" disabled={!group || !userId} aria-haspopup="dialog" aria-expanded={membersOpen}
             onClick={() => setMembersOpen(true)} className="flex w-full items-center justify-between gap-4 p-4 text-left">
             <span className="min-w-0">
               <span className="block break-words text-lg font-semibold">{group?.name || "Group chat"}</span>
-              {group && <span className="text-sm text-neutral-400">{group.members.length} {group.members.length === 1 ? "member" : "members"}</span>}
+              {group && <span className="text-sm text-muted">{group.members.length} {group.members.length === 1 ? "member" : "members"}</span>}
             </span>
             <span className="btn btn-sm">Members</span>
           </button>
@@ -208,10 +209,10 @@ function GroupConversation({ groupId }) {
                   <img src={message.sender.photoUrl} alt="" className="h-7 w-7 shrink-0 rounded-full object-cover" />
                 )}
                 <div className="max-w-[80%]">
-                  {!own && <p className="mb-1 text-xs text-neutral-300">{message.sender?.firstName || "Member"}</p>}
-                  <div className={`rounded-2xl px-4 py-2 ${own ? "rounded-br-none bg-blue-600" : "rounded-bl-none bg-neutral-700"}`}>
+                  {!own && <p className="mb-1 font-mono text-[11px] uppercase tracking-wider text-muted">{message.sender?.firstName || "Member"}</p>}
+                  <div className={`rounded-2xl px-4 py-2 ${own ? "bg-primary text-primary-content rounded-br-[4px]" : "bg-base-300 text-base-content border border-line rounded-bl-[4px]"}`}>
                     <p className="whitespace-pre-wrap break-words">{message.text}</p>
-                    <time dateTime={message.createdAt} className="block text-right text-xs text-neutral-200">
+                    <time dateTime={message.createdAt} className="block text-right font-mono text-[11px]">
                       {new Date(message.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                     </time>
                   </div>
@@ -221,16 +222,16 @@ function GroupConversation({ groupId }) {
           })}
         </div>
 
-        <form onSubmit={send} className="flex gap-3 border-t border-neutral-700 p-4">
+        <form onSubmit={send} className="flex gap-3 border-t border-line p-4">
           <input value={draft} onChange={event => setDraft(event.target.value)} maxLength={2000}
             aria-label="Message" placeholder="Type your message…"
-            className="min-w-0 flex-1 rounded-full bg-neutral-800 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            className="input min-w-0 flex-1 rounded-xl" />
           <button type="submit" disabled={!joined || !draft.trim() || sending}
-            className="rounded-full bg-blue-600 px-6 font-medium hover:bg-blue-700 disabled:bg-neutral-600">
-            Send
+            aria-label="Send message" className="btn btn-primary btn-circle">
+            <SendHorizontal size={18} />
           </button>
         </form>
       </section>
-    </main>
+    </div>
   );
 }
