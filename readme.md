@@ -2,7 +2,26 @@
 
 DevConnect is a developer networking app with a collaboration board and real-time chat. Developers can find people with shared skills, connect one-to-one, or recruit a team for a project, study session, or open-source contribution. When a post author accepts an applicant, DevConnect adds them to the team’s group chat.
 
-[Live app](https://devconnect-webapp.duckdns.org) · [Architecture](#system-architecture) · [Local setup](#run-locally) · [API reference](#api-reference) · [Deployment](./DEPLOYMENT.md)
+[Live app](https://devconnect-webapp.duckdns.org) · [Tech stack](#tech-stack) · [Features](#how-devconnect-works) · [Architecture](#system-architecture) · [Data model](#data-model) · [Local setup](#run-locally) · [API reference](#api-reference) · [Deployment](./DEPLOYMENT.md)
+
+## Tech stack
+
+DevConnect uses the **MERN stack** (MongoDB, Express, React, and Node.js). Express handles HTTP requests, while Socket.IO delivers chat messages and presence updates.
+
+| Layer | Technologies | Role in DevConnect |
+| --- | --- | --- |
+| Frontend | JavaScript, React 19, React Router 7, Vite 7 | Render the single-page app, route between screens, and build the production bundle. |
+| Client state and HTTP | Redux Toolkit, React Redux, Axios | Share the signed-in user, feed, connections, and requests across screens and call the backend API. |
+| UI | Tailwind CSS 4, daisyUI 5, Framer Motion, Lucide React, React Icons, React Hot Toast | Style profile cards and forms, animate interactions, and display feedback. |
+| Backend | Node.js, Express 5, dotenv | Serve the REST API, load environment settings, and handle Stripe webhooks. |
+| Database | MongoDB, Mongoose 9 | Store application data and coordinate updates across posts, applications, and groups. Production uses MongoDB Atlas. |
+| Authentication | bcrypt, JSON Web Tokens, cookie-parser, cors | Hash passwords and authenticate requests with an HTTP-only cookie. The API accepts credentialed requests from the configured frontend origin. |
+| Real-time messaging | Socket.IO 4, Socket.IO Client 4 | Connect users to chat rooms, broadcast saved messages, and track presence. |
+| File storage | Amazon S3, AWS SDK for JavaScript v3, Multer, multer-s3 | Stream profile photo uploads to S3 and store the object URL on the profile. |
+| Payments and AI | Stripe Checkout, Stripe webhooks, Google Gemini | Process memberships and power the in-app help assistant. |
+| Hosting | AWS EC2, Elastic IP, DuckDNS, Nginx, PM2, Let’s Encrypt | Resolve the public domain, serve the frontend over HTTPS, proxy API and socket traffic, and keep the backend running. |
+
+Package versions and scripts are defined in the [frontend manifest](./frontend/package.json) and [backend manifest](./backend/package.json).
 
 ## How DevConnect works
 
@@ -62,6 +81,19 @@ flowchart TD
 ```
 
 Acceptance, the spot count, the group update, and any automatic closure commit together in MongoDB. This keeps two simultaneous reviews from assigning the final spot twice. An author can also close a post early. Expired posts drop out of the open board.
+
+## Data model
+
+| Model | What it stores | How it relates to the rest of the app |
+| --- | --- | --- |
+| `User` | Account, password hash, profile, skills, membership tier and expiry | Other records reference the user as a sender, member, author, applicant, or purchaser. |
+| `ConnectionRequest` | Sender, recipient, and request status | An accepted request represents the connection between two developers. |
+| `Chat` | Two participants and their direct messages | Each message is embedded in the conversation and references its sender. |
+| `Post` | Author, opening type, skills, spots, expiry, and status | Links to the project group once the author accepts an applicant. |
+| `PostApplication` | Applicant, post, application message, and review status | A unique index on post and applicant prevents duplicate applications. |
+| `Group` | Creator, members and roles, and the latest message preview | A group formed through the board also references its originating post. |
+| `GroupMessage` | Group, sender, message text, and timestamp | Separate message documents support paginated group history. |
+| `Payment` | Purchaser, Checkout session ID, amount, currency, and payment status | The webhook uses the session ID to find the payment and update the purchaser’s membership. |
 
 ## Run locally
 
