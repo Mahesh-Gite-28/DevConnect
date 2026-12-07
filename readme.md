@@ -1,132 +1,287 @@
-# DevConnect
+# 🚀 DevConnect — Developer Networking & Collaboration Platform
 
-DevConnect is a developer networking app with a collaboration board and real-time chat. Developers can find people with shared skills, connect one-to-one, or recruit a team for a project, study session, or open-source contribution. When a post author accepts an applicant, DevConnect adds them to the team’s group chat.
+**Connect with developers. Build teams. Collaborate on projects.**
 
-[Live app](https://devconnect-webapp.duckdns.org) · [Tech stack](#tech-stack) · [Features](#how-devconnect-works) · [Architecture](#system-architecture) · [Data model](#data-model) · [Local setup](#run-locally) · [API reference](#api-reference) · [Deployment](./DEPLOYMENT.md)
+DevConnect is a full-stack developer networking platform that helps developers discover like-minded people, build connections, communicate in real time, and collaborate on projects.
 
-## Tech stack
+Beyond traditional developer networking, DevConnect introduces a **Collaboration Board** where users can publish opportunities, find teammates, and build project teams. When an author accepts an applicant, the platform automatically adds them to the team's group chat.
 
-DevConnect uses the **MERN stack** (MongoDB, Express, React, and Node.js). Express handles HTTP requests, while Socket.IO delivers chat messages and presence updates.
+🌐 **Live Application:** [devconnect-webapp.duckdns.org](https://devconnect-webapp.duckdns.org)
 
-| Layer | Technologies | Role in DevConnect |
-| --- | --- | --- |
-| Frontend | JavaScript, React 19, React Router 7, Vite 7 | Render the single-page app, route between screens, and build the production bundle. |
-| Client state and HTTP | Redux Toolkit, React Redux, Axios | Share the signed-in user, feed, connections, and requests across screens and call the backend API. |
-| UI | Tailwind CSS 4, daisyUI 5, Framer Motion, Lucide React, React Icons, React Hot Toast | Style profile cards and forms, animate interactions, and display feedback. |
-| Backend | Node.js, Express 5, dotenv | Serve the REST API, load environment settings, and handle Stripe webhooks. |
-| Database | MongoDB, Mongoose 9 | Store application data and coordinate updates across posts, applications, and groups. Production uses MongoDB Atlas. |
-| Authentication | bcrypt, JSON Web Tokens, cookie-parser, cors | Hash passwords and authenticate requests with an HTTP-only cookie. The API accepts credentialed requests from the configured frontend origin. |
-| Real-time messaging | Socket.IO 4, Socket.IO Client 4 | Connect users to chat rooms, broadcast saved messages, and track presence. |
-| File storage | Amazon S3, AWS SDK for JavaScript v3, Multer, multer-s3 | Stream profile photo uploads to S3 and store the object URL on the profile. |
-| Payments and AI | Stripe Checkout, Stripe webhooks, Google Gemini | Process memberships and power the in-app help assistant. |
-| Hosting | AWS EC2, Elastic IP, DuckDNS, Nginx, PM2, Let’s Encrypt | Resolve the public domain, serve the frontend over HTTPS, proxy API and socket traffic, and keep the backend running. |
+---
 
-Package versions and scripts are defined in the [frontend manifest](./frontend/package.json) and [backend manifest](./backend/package.json).
+## ✨ Key Features
 
-## How DevConnect works
+### 👨‍💻 Developer Networking
 
-| In the app | What happens |
-| --- | --- |
-| **Feed, Search, and Smart Matches** | The feed shows developers you haven’t interacted with, ordered by membership tier and then newest profile. Search finds people by name. Smart Matches ranks people by shared skills, counting each distinct skill once across both profiles. |
-| **Connections and direct chat** | Send interest from a profile card. The recipient can accept or reject the request. Accepted connections appear in each other’s connection lists and can open a conversation with message history and live presence. |
-| **Collaboration board** | Publish a team opening, study group, interview prep session, mentorship opportunity, or open-source project. Filter open posts by type, skill, or title. Authors review applicants in My Board, where applicants can also track or withdraw pending applications. |
-| **Groups** | Create a group from accepted connections, or form one by accepting board applicants. Groups support up to 20 members, including the creator. Members can load earlier messages and see new messages as they arrive. |
-| **Profiles and memberships** | Add skills, a bio, and a profile photo. Silver and Gold memberships affect feed placement and active board post limits. Free accounts can have 3 active posts, Silver accounts 10, and Gold accounts have no active-post cap. |
-| **In-app help** | The Gemini assistant answers questions about DevConnect features and memberships. |
+- Discover developers through a personalized feed.
+- Search developers by name.
+- Send and manage connection requests.
+- View profiles, skills, and professional information.
+- Get **Smart Matches** based on shared technical skills.
 
-## System architecture
+### 💬 Real-Time Communication
 
-The React client and Node.js backend live in separate directories. In the documented AWS deployment, DuckDNS points to an EC2 Elastic IP. Nginx serves the Vite build over HTTPS and forwards both HTTP API calls and Socket.IO connections to the same Node.js server.
+- One-to-one messaging between connected developers.
+- Real-time message delivery using Socket.IO.
+- Online/offline presence tracking.
+- Persistent chat history.
+- Group conversations with message pagination.
+
+### 🤝 Collaboration Board
+
+- Publish opportunities for projects, study groups, mentorship, and interview preparation.
+- Discover opportunities based on title, type, and required skills.
+- Apply to opportunities with a personalized message.
+- Track or withdraw pending applications.
+- Accept or reject applicants.
+- Automatically create a team or add accepted applicants to an existing group.
+- Automatically close posts when all available positions are filled.
+
+### 👥 Team Management
+
+- Create groups with existing connections.
+- Build teams directly from collaboration posts.
+- Manage group members and roles.
+- Support up to 20 members per group.
+- Dedicated group conversations with persistent message history.
+
+### 💎 Membership System
+
+- Free, Silver, and Gold membership plans.
+- Membership-based developer feed prioritization.
+- Different active collaboration post limits.
+
+| Membership | Active Post Limit |
+| ---------- | ----------------: |
+| Free       |                 3 |
+| Silver     |                10 |
+| Gold       |         Unlimited |
+
+### 🤖 AI-Powered Assistant
+
+- Integrated Google Gemini AI assistant.
+- Helps users understand platform features and memberships.
+
+### 💳 Payment Integration
+
+- Stripe Checkout for membership purchases.
+- Secure webhook signature verification.
+- Payment status tracking.
+- Automatic membership activation and expiry management.
+
+### 🔐 Authentication & Security
+
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- HTTP-only authentication cookies.
+- Protected API routes.
+- Credential-based CORS configuration.
+
+### ☁️ Cloud File Storage
+
+- Profile photo uploads using Multer.
+- Image storage on Amazon S3.
+- AWS SDK for JavaScript v3 integration.
+
+---
+
+## 🛠️ Technology Stack
+
+DevConnect follows the **MERN architecture**, extended with real-time communication, cloud storage, AI integration, and payment processing.
+
+| Layer            | Technologies                       |
+| ---------------- | ---------------------------------- |
+| Frontend         | React 19, JavaScript, Vite 7       |
+| Routing          | React Router 7                     |
+| State Management | Redux Toolkit, React Redux         |
+| HTTP Client      | Axios                              |
+| UI & Styling     | Tailwind CSS 4, DaisyUI 5          |
+| Animations       | Framer Motion                      |
+| Backend          | Node.js, Express 5                 |
+| Database         | MongoDB, Mongoose 9                |
+| Authentication   | JWT, bcrypt, cookie-parser         |
+| Real-Time        | Socket.IO 4                        |
+| File Storage     | Amazon S3, Multer, AWS SDK v3      |
+| Payments         | Stripe Checkout, Stripe Webhooks   |
+| AI Integration   | Google Gemini                      |
+| Deployment       | AWS EC2, Nginx, PM2                |
+| DNS & SSL        | DuckDNS, Elastic IP, Let's Encrypt |
+
+---
+
+## 🏗️ System Architecture
+
+DevConnect uses a separate React frontend and Node.js backend.
+
+The frontend is served as a production build through Nginx. Nginx also acts as a reverse proxy, forwarding API requests and Socket.IO connections to the Express server running under PM2.
+
+MongoDB Atlas handles persistent application data, while Amazon S3 stores profile images.
 
 ```mermaid
 flowchart TD
-    Web["Browser · React + Redux Toolkit"]
-    subgraph Host["AWS EC2"]
-        Proxy["Nginx · HTTPS"]
-        Static["Static frontend build"]
-        Server["Node.js · managed by PM2"]
-        REST["Express routes"]
-        Socket["Socket.IO rooms"]
-        Proxy -->|"Page or asset"| Static
-        Proxy -->|"/api prefix removed"| Server
-        Server --> REST
-        Server --> Socket
+    A["User / Browser"] --> B["React Frontend"]
+    B --> C["Nginx Reverse Proxy"]
+
+    subgraph AWS["AWS EC2 Instance"]
+        C --> D["Static Frontend Build"]
+        C --> E["Node.js + Express Backend"]
+        E --> F["REST API"]
+        E --> G["Socket.IO Server"]
+        H["PM2 Process Manager"] -.-> E
     end
-    Web <--> Proxy
-    REST <--> DB[("MongoDB Atlas")]
-    Socket <-->|"History writes and membership checks"| DB
-    REST -->|"Profile photos"| S3["Amazon S3"]
-    REST <-->|"Assistant questions"| AI["Google Gemini"]
-    REST -->|"Checkout session"| Pay["Stripe"]
-    Pay -->|"Signed webhook"| Proxy
+
+    F <--> I[("MongoDB Atlas")]
+    G <--> I
+
+    F --> J["Amazon S3"]
+    F <--> K["Google Gemini AI"]
+    F --> L["Stripe Checkout"]
+    L --> M["Stripe Webhook"]
+    M --> E
 ```
 
-- **A signed-in request.** The browser calls `/api/profile/view`. Nginx forwards `/profile/view` to Express, which verifies the JWT in the HTTP-only cookie and loads the user from MongoDB. The socket handshake uses the same cookie.
-- **A chat session.** The client reads saved history over HTTP and receives new messages over Socket.IO. Direct chats embed messages in a `Chat` document. Each group message has its own `GroupMessage` document, so the client can page backward through a conversation. Presence tracks active sockets in server memory, including multiple tabs for one user.
-- **A membership purchase.** Express creates a Stripe Checkout session and records the payment. After checkout, Stripe calls `/api/payment/webhook`. The handler verifies the signature on the raw request body, records completion, and sets the user’s membership and expiry.
+### Request Flow
 
-### How a board post becomes a team
+1. The user interacts with the React frontend.
+2. Axios sends HTTP requests to the backend through Nginx.
+3. Express handles API requests and verifies authentication.
+4. Mongoose communicates with MongoDB Atlas.
+5. Socket.IO handles real-time messaging and presence.
+6. External integrations handle payments, AI assistance, and file storage.
 
-A post has an author, an expiry date, and up to 19 open spots. Each application links one applicant to one post. The author’s decision determines who can join the project group.
+---
+
+## 🔄 Collaboration Board — Application to Team Workflow
+
+One of the core functionalities of DevConnect is converting collaboration opportunities into actual development teams.
 
 ```mermaid
 flowchart TD
-    Open["Author publishes an opening"] --> Pending["Developer applies · pending"]
-    Pending -->|"Applicant withdraws"| Withdrawn["Application removed"]
-    Pending -->|"Author rejects"| Rejected["Application marked rejected"]
-    Pending -->|"Author accepts"| Accepted["Reserve one spot and mark application accepted"]
-    Accepted --> Team["Create the group or add the applicant to the existing group"]
-    Team --> Chat["Team members can open group chat"]
-    Team -->|"Last spot filled"| Closed["Post closes to new applicants"]
+    A["Author Creates Post"] --> B["Developer Applies"]
+    B --> C{"Author Reviews Application"}
+
+    C -->|Reject| D["Application Rejected"]
+    C -->|Accept| E["Reserve Available Spot"]
+
+    E --> F["Create or Update Team Group"]
+    F --> G["Add Applicant to Group Chat"]
+    G --> H["Team Collaboration Begins"]
+
+    E --> I{"All Spots Filled?"}
+    I -->|Yes| J["Automatically Close Post"]
+    I -->|No| K["Keep Post Open"]
 ```
 
-Acceptance, the spot count, the group update, and any automatic closure commit together in MongoDB. This keeps two simultaneous reviews from assigning the final spot twice. An author can also close a post early. Expired posts drop out of the open board.
+**Important implementation detail:** Application acceptance, spot reservation, group membership updates, and automatic post closure are handled together using MongoDB transactions. This prevents multiple simultaneous acceptances from assigning the final available position twice.
 
-## Data model
+---
 
-| Model | What it stores | How it relates to the rest of the app |
-| --- | --- | --- |
-| `User` | Account, password hash, profile, skills, membership tier and expiry | Other records reference the user as a sender, member, author, applicant, or purchaser. |
-| `ConnectionRequest` | Sender, recipient, and request status | An accepted request represents the connection between two developers. |
-| `Chat` | Two participants and their direct messages | Each message is embedded in the conversation and references its sender. |
-| `Post` | Author, opening type, skills, spots, expiry, and status | Links to the project group once the author accepts an applicant. |
-| `PostApplication` | Applicant, post, application message, and review status | A unique index on post and applicant prevents duplicate applications. |
-| `Group` | Creator, members and roles, and the latest message preview | A group formed through the board also references its originating post. |
-| `GroupMessage` | Group, sender, message text, and timestamp | Separate message documents support paginated group history. |
-| `Payment` | Purchaser, Checkout session ID, amount, currency, and payment status | The webhook uses the session ID to find the payment and update the purchaser’s membership. |
+## 🗄️ Database Design
 
-## Run locally
+DevConnect uses MongoDB with Mongoose to manage its application data.
 
-Use Node.js 22.12 or later, npm, and a MongoDB deployment that supports transactions. MongoDB Atlas and a local replica set both work. The board and group chat use transactions.
+| Model               | Responsibility                                                |
+| ------------------- | ------------------------------------------------------------- |
+| `User`              | User accounts, profiles, skills, and membership information.  |
+| `ConnectionRequest` | Connection requests and their statuses.                       |
+| `Chat`              | One-to-one conversations and embedded messages.               |
+| `Post`              | Collaboration opportunities and available positions.          |
+| `PostApplication`   | Applications submitted by developers.                         |
+| `Group`             | Team information, members, roles, and latest message preview. |
+| `GroupMessage`      | Individual group messages and timestamps.                     |
+| `Payment`           | Stripe payment details and membership transactions.           |
 
-### 1. Configure the backend
+**Database highlights:**
 
-Create `backend/.env` with the settings below. The example MongoDB URI assumes a running local replica set named `rs0`. For Atlas, substitute your development database URI.
+- Unique compound index prevents duplicate applications to the same post.
+- MongoDB transactions maintain consistency during team formation.
+- Separate group message documents support paginated chat history.
+- Direct messages are embedded within their respective chat documents.
 
-```dotenv
+---
+
+## 📂 Project Structure
+
+```text
+DevConnect/
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── utils/
+│   │   └── App.jsx
+│   ├── package.json
+│   └── ...
+│
+├── backend/
+│   ├── src/
+│   │   ├── Models/
+│   │   ├── routes/
+│   │   ├── middlewares/
+│   │   ├── utils/
+│   │   └── app.js
+│   ├── scripts/
+│   │   └── dev/
+│   ├── package.json
+│   └── ...
+│
+├── DEPLOYMENT.md
+└── README.md
+```
+
+---
+
+## ⚙️ Run Locally
+
+### Prerequisites
+
+Make sure you have:
+
+- Node.js 22.12 or later
+- npm
+- MongoDB Atlas or a local MongoDB replica set
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd DevConnect
+```
+
+### 2. Configure Backend Environment
+
+Create a `.env` file inside the `backend` directory.
+
+```env
 PORT=7777
 FRONTEND_URL=http://localhost:5173
-MONGO_STRING=mongodb://localhost:27017/devconnect?replicaSet=rs0
-JWT_SECRET=replace_with_a_long_random_secret
 
-# Read at startup by the Stripe client and S3 upload middleware
+MONGO_STRING=mongodb://localhost:27017/devconnect?replicaSet=rs0
+
+JWT_SECRET=your_long_random_secret
+
 STRIPE_SECRET_KEY=sk_test_replace_me
 AWS_BUCKET_NAME=your-development-bucket
 ```
 
-A nonempty Stripe key and bucket name let the integrations initialize. To use those features, supply real development settings in the same file.
+Configure additional environment variables when using the integrations:
 
-| Feature | Configuration |
-| --- | --- |
-| Profile photo uploads | Set `AWS_BUCKET_NAME`, `AWS_REGION`, `AWS_ACCESS_KEY`, and `AWS_SECRET_KEY` for your S3 bucket. The profile endpoint accepts a multipart field named `profilePic` up to 5 MiB. |
-| Test payments | Set your Stripe test secret key and `STRIPE_WEBHOOK_SECRET`. Forward `checkout.session.completed` to `http://localhost:7777/payment/webhook` during local testing. |
-| AI assistant | Set `GEMINI_API_KEY` for the backend’s Gemini client. |
+| Variable                | Purpose                     |
+| ----------------------- | --------------------------- |
+| `AWS_REGION`            | AWS S3 region               |
+| `AWS_ACCESS_KEY`        | AWS access key              |
+| `AWS_SECRET_KEY`        | AWS secret key              |
+| `STRIPE_WEBHOOK_SECRET` | Stripe webhook verification |
+| `GEMINI_API_KEY`        | Google Gemini API access    |
 
-### 2. Start both services
+Use your own development credentials. Never commit `.env` files or expose secret keys.
 
-Run these commands from the repository root in separate terminals.
+### 3. Start the Backend
 
-**Terminal 1 · API**
+Open a terminal:
 
 ```bash
 cd backend
@@ -134,7 +289,11 @@ npm ci
 npm start
 ```
 
-**Terminal 2 · React app**
+The backend starts on port `7777` after establishing a database connection.
+
+### 4. Start the Frontend
+
+Open another terminal:
 
 ```bash
 cd frontend
@@ -142,136 +301,167 @@ npm ci
 npm run dev -- --port 5173 --strictPort
 ```
 
-Open [localhost:5173](http://localhost:5173). The API starts listening after MongoDB connects. Use the hostname `localhost` so the frontend selects the local API and socket addresses.
+Open the application:
 
-| Client connection | Local development | Production |
-| --- | --- | --- |
-| HTTP API example | `http://localhost:7777/feed` | `/api/feed` |
-| Socket.IO path | `/socket.io` on port 7777 | `/api/socket.io` on the site origin |
+[**http://localhost:5173**](http://localhost:5173)
 
-### Build and integration checks
+### 5. Production Build
 
-Run `npm --prefix frontend run build` from the repository root to produce `frontend/dist/`.
+To generate the optimized frontend build:
 
-To exercise group membership, messaging, and board applications, point `backend/.env` at a dedicated development database and run the command below after installing both packages. The test runner starts its own backend on port 7799, creates fixtures, and cleans them up afterward.
+```bash
+npm --prefix frontend run build
+```
+
+The production files are generated inside:
+
+```text
+frontend/dist/
+```
+
+---
+
+## 🔌 API Reference
+
+All API endpoints below are relative to the backend root.
+
+In local development, the backend runs on port `7777`. In production, Nginx exposes the API under the `/api` prefix.
+
+\<details> \<summary>\<strong>Authentication APIs\</strong>\</summary>
+
+| Method | Endpoint  | Description                     |
+| ------ | --------- | ------------------------------- |
+| POST   | `/signup` | Register a user                 |
+| POST   | `/login`  | Authenticate and set JWT cookie |
+| POST   | `/logout` | Clear authentication cookie     |
+
+\</details>
+
+\<details> \<summary>\<strong>Profile APIs\</strong>\</summary>
+
+| Method | Endpoint                  | Description                      |
+| ------ | ------------------------- | -------------------------------- |
+| GET    | `/profile/view`           | Get logged-in user               |
+| PATCH  | `/profile/edit`           | Update profile and upload photo  |
+| PATCH  | `/profile/password`       | Change password                  |
+| GET    | `/profile/targetUser/:id` | View another developer's profile |
+
+\</details>
+
+\<details> \<summary>\<strong>Users & Connection APIs\</strong>\</summary>
+
+| Method | Endpoint                             | Description                      |
+| ------ | ------------------------------------ | -------------------------------- |
+| GET    | `/feed`                              | Get developer feed               |
+| GET    | `/user/connections`                  | List connections                 |
+| GET    | `/user/requests/recieved`            | Get incoming requests            |
+| GET    | `/user/search`                       | Search developers                |
+| GET    | `/user/smart-matches`                | Find developers by shared skills |
+| POST   | `/request/send/:status/:touserId`    | Send connection request          |
+| POST   | `/request/review/:status/:requestId` | Accept or reject request         |
+
+\</details>
+
+\<details> \<summary>\<strong>Chat & Group APIs\</strong>\</summary>
+
+| Method | Endpoint                          | Description             |
+| ------ | --------------------------------- | ----------------------- |
+| GET    | `/chat/:targetUserId`             | Get direct chat history |
+| POST   | `/group/create`                   | Create a group          |
+| GET    | `/group/mine`                     | List user's groups      |
+| GET    | `/group/:groupId`                 | Get group details       |
+| PATCH  | `/group/:groupId`                 | Update group            |
+| DELETE | `/group/:groupId`                 | Delete group            |
+| POST   | `/group/:groupId/members`         | Add members             |
+| DELETE | `/group/:groupId/members/:userId` | Remove member           |
+| GET    | `/group/:groupId/messages`        | Get paginated messages  |
+
+\</details>
+
+\<details> \<summary>\<strong>Collaboration Board APIs\</strong>\</summary>
+
+| Method | Endpoint                                           | Description             |
+| ------ | -------------------------------------------------- | ----------------------- |
+| POST   | `/post/create`                                     | Create opportunity      |
+| GET    | `/post/list`                                       | List open opportunities |
+| GET    | `/post/mine`                                       | Get created posts       |
+| GET    | `/post/applied`                                    | Get applied posts       |
+| GET    | `/post/:postId`                                    | Get post details        |
+| POST   | `/post/:postId/close`                              | Close a post            |
+| DELETE | `/post/:postId`                                    | Delete a post           |
+| POST   | `/post/:postId/apply`                              | Apply to a post         |
+| DELETE | `/post/:postId/apply`                              | Withdraw application    |
+| GET    | `/post/:postId/applications`                       | View applications       |
+| POST   | `/post/:postId/applications/:applicationId/accept` | Accept applicant        |
+| POST   | `/post/:postId/applications/:applicationId/reject` | Reject applicant        |
+
+\</details>
+
+\<details> \<summary>\<strong>Payment & AI APIs\</strong>\</summary>
+
+| Method | Endpoint                           | Description                       |
+| ------ | ---------------------------------- | --------------------------------- |
+| POST   | `/payment/create-checkout-session` | Create Stripe Checkout session    |
+| POST   | `/payment/webhook`                 | Handle Stripe webhook             |
+| POST   | `/ai/chat`                         | Communicate with Gemini assistant |
+
+\</details>
+
+### Socket.IO Events
+
+| Functionality | Client Events                   | Server Events                                                                          |
+| ------------- | ------------------------------- | -------------------------------------------------------------------------------------- |
+| Direct Chat   | `joinChat`, `sendMessage`       | `receiveMessage`                                                                       |
+| Group Chat    | `joinGroup`, `sendGroupMessage` | `groupJoined`, `receiveGroupMessage`, `groupError`, `removedFromGroup`, `groupDeleted` |
+| Presence      | `checkOnlineStatus`             | `onlineStatus`, `userStatusChanged`                                                    |
+
+---
+
+## 🚀 Deployment
+
+DevConnect is deployed using AWS EC2 with a production-oriented deployment setup.
+
+| Component     | Responsibility                                                |
+| ------------- | ------------------------------------------------------------- |
+| AWS EC2       | Hosts the application                                         |
+| Elastic IP    | Provides a stable public IP                                   |
+| DuckDNS       | Maps the domain to the server                                 |
+| Nginx         | Serves frontend and reverse-proxies API and Socket.IO traffic |
+| PM2           | Manages the backend process                                   |
+| Let's Encrypt | Provides HTTPS certificates                                   |
+| MongoDB Atlas | Managed database                                              |
+| Amazon S3     | Profile image storage                                         |
+
+For complete deployment instructions, including server setup, Nginx configuration, SSL, PM2, and redeployment:
+
+📖 [**Read DEPLOYMENT.md**](./DEPLOYMENT.md)
+
+---
+
+## 🧪 Integration Testing
+
+DevConnect includes a development integration test for collaboration board applications, group membership, and messaging.
+
+Run it using:
 
 ```bash
 node backend/scripts/dev/groupTest.js
 ```
 
-## Code map
+Use a dedicated development database because the test creates and cleans up database fixtures.
 
-| Start here | What you’ll find |
-| --- | --- |
-| [Frontend routes](./frontend/src/App.jsx) and [components](./frontend/src/components/) | React screens for discovery, the board, groups, chat, and memberships. The UI uses Tailwind CSS and DaisyUI. |
-| [Frontend utilities](./frontend/src/utils/) | Redux Toolkit state, API base URL, and Socket.IO client setup. |
-| [Backend entry point](./backend/src/app.js) | Express middleware, the raw-body Stripe webhook, router registration, and the shared HTTP server. |
-| [Routes](./backend/src/routes/) and [middleware](./backend/src/middlewares/) | HTTP handlers, JWT authentication, socket authentication, and file uploads. |
-| [Socket handlers](./backend/src/utils/socket.js) and [group service](./backend/src/utils/groupService.js) | Room membership, presence, message delivery, and helpers shared by groups and project posts. |
-| [Mongoose models](./backend/src/Models/) | Schemas for users, connections, conversations, groups, posts, applications, and payments. |
+---
 
-## API reference
+## 👨‍💻 Author
 
-Paths below are relative to the backend root. For example, the feed is `http://localhost:7777/feed` locally and `/api/feed` in production.
+**Mahesh Gite**
 
-<details>
-<summary>Browse HTTP endpoints by feature</summary>
+B.E. Computer Engineering
 
-#### Auth
+- GitHub: [Mahesh-Gite-28](https://github.com/Mahesh-Gite-28)
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/signup` | Register a new user |
-| POST | `/login` | Authenticate and set JWT cookie |
-| POST | `/logout` | Clear the auth cookie |
+---
 
-#### Profile
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/profile/view` | Get the logged-in user |
-| PATCH | `/profile/edit` | Update profile + upload avatar (`profilePic`) |
-| PATCH | `/profile/password` | Change password |
-| GET | `/profile/targetUser/:id` | View another user's profile |
-
-#### Users / Feed
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/feed` | Paginated developer feed |
-| GET | `/user/connections` | List connections |
-| GET | `/user/requests/recieved` | Incoming connection requests |
-| GET | `/user/search` | Search names with the `query` parameter |
-| GET | `/user/smart-matches` | Rank developers by shared skills |
-
-#### Connection Requests
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/request/send/:status/:touserId` | Send request (`interested` / `ignored`) |
-| POST | `/request/review/:status/:requestId` | Use `accept` or `reject`. Pass the sender’s user ID as `:requestId` |
-
-#### Chat
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/chat/:targetUserId` | Fetch conversation history |
-
-#### Groups
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/group/create` | Create a group |
-| GET | `/group/mine` | Groups the user belongs to |
-| GET | `/group/:groupId` | Group details |
-| PATCH | `/group/:groupId` | Update a group |
-| DELETE | `/group/:groupId` | Delete a group |
-| POST | `/group/:groupId/members` | Add accepted connections using `memberIds` |
-| DELETE | `/group/:groupId/members/:userId` | Remove a member |
-| GET | `/group/:groupId/messages` | Page through history with `before` and `limit` |
-
-#### Project Board
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/post/create` | Create a project post |
-| GET | `/post/list` | List open, unexpired posts. Filter with `type`, `skill`, or `q` |
-| GET | `/post/mine` | Posts by the current user |
-| GET | `/post/applied` | Posts the user applied to |
-| GET | `/post/:postId` | Post details |
-| POST | `/post/:postId/close` | Close a post |
-| DELETE | `/post/:postId` | Delete a post |
-| POST | `/post/:postId/apply` | Apply to a post |
-| DELETE | `/post/:postId/apply` | Withdraw a pending application |
-| GET | `/post/:postId/applications` | List applications |
-| POST | `/post/:postId/applications/:applicationId/accept` | Accept an applicant |
-| POST | `/post/:postId/applications/:applicationId/reject` | Reject an applicant |
-
-#### Payments
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/payment/create-checkout-session` | Create a Stripe Checkout session |
-| POST | `/payment/webhook` | Stripe webhook (raw body, signature-verified) |
-
-#### AI
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/ai/chat` | Send a prompt to the Gemini assistant |
-
-</details>
-
-### Socket.IO events
-
-| Action | Client sends | Server emits |
-| --- | --- | --- |
-| Direct chat | `joinChat`, `sendMessage` | `receiveMessage` |
-| Group chat | `joinGroup`, `sendGroupMessage` | `groupJoined`, `receiveGroupMessage`, `groupError`, `removedFromGroup`, `groupDeleted` |
-| Presence | `checkOnlineStatus` | `onlineStatus` for a lookup, `userStatusChanged` for live updates |
-
-## Deployment
-
-The deployment guide covers EC2, DNS, HTTPS, the Nginx proxy, PM2, storage permissions, and redeploying the frontend and backend. [Read the deployment guide](./DEPLOYMENT.md).
-
-**Author** · Mahesh Gite, B.E. Computer Engineering
+\<p align="center">
+&#x20; \<strong>DevConnect — Discover Developers. Build Teams. Create Together.\</strong>
+\</p>
